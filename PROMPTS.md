@@ -90,3 +90,11 @@ when going up and down from the currency list the globe animation looks cheap an
 ```
 
 **Change:** On the dashboard: the globe now glides between currencies on springs, redraws the active route and names it in a caption; added a candlestick market chart with currency and time-range controls; the balance hides and shows with a staggered blur-and-tip transition; the 3D card lifts and leans as it flips, can be dragged and thrown to spin, and gained show details, freeze and three colours.
+
+## 10.
+
+```
+(screenshot of the dashboard in dark theme, sent without text: the three card colour buttons show as small grey rectangles and the backdrop light ends in a hard edge beside the sidebar)
+```
+
+**Change:** Added version tags to the Taltec stylesheet and script links in `index.html` so the browser cannot keep showing an older copy, reset the native look of the colour buttons, and faded the backdrop light out toward both sides.
