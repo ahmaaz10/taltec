@@ -263,8 +263,18 @@
     ctx.fillStyle = '#fff';
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
-    ctx.font = '700 58px Onest, system-ui, sans-serif';
-    ctx.fillText('Taltec', 68, 118);
+    // Brand mark (the same hooked "t" as images/taltec-mark.svg) and wordmark
+    ctx.save();
+    ctx.translate(68 - 8.5 * 3, 76 - 11 * 3);
+    ctx.scale(3, 3);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke(new Path2D('M8.5 11h15M16 11v8.2a4.3 4.3 0 0 0 4.3 4.3h2.2'));
+    ctx.restore();
+    ctx.font = '700 54px Onest, system-ui, sans-serif';
+    ctx.fillText('Taltec', 136, 116);
 
     // Contactless mark
     ctx.strokeStyle = 'rgba(255,255,255,0.9)';

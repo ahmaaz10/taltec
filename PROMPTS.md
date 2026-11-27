@@ -122,3 +122,11 @@ Keep placeholders
 ```
 
 **Change:** No code changes; the footer social links stay as placeholders until the real URLs are provided.
+
+## 14.
+
+```
+now improve the taltec logo and we are done
+```
+
+**Change:** Redrew the Taltec logo as a hooked "t" on a gradient tile with a light sheen, saved it as `images/taltec-mark.svg`, and used that one file for the sidebar and top bar logo on all six pages, as the browser tab icon, and drawn beside the wordmark on the 3D card.

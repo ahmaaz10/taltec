@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Taltec">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3653ff"/>
+      <stop offset="0.55" stop-color="#6a58ff"/>
+      <stop offset="1" stop-color="#a558ff"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9.5" fill="url(#tile)"/>
+  <rect width="32" height="32" rx="9.5" fill="url(#sheen)"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="9" fill="none" stroke="#fff" stroke-opacity="0.22"/>
+  <!-- A "t" whose stem hooks forward: a letter and a transfer arrow in one stroke -->
+  <path d="M8.5 11h15M16 11v8.2a4.3 4.3 0 0 0 4.3 4.3h2.2" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

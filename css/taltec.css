@@ -207,18 +207,25 @@ input, textarea { caret-color: var(--accent-solid); }
   align-items: center;
   gap: 0.625rem;
   color: var(--ink);
-  font-size: 1.25rem;
+  font-size: 1.3125rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .brand:hover { color: var(--ink); text-decoration: none; }
+
+/* Press feedback on the mark, and a soft shadow so it sits above the page */
+.brand .brand-mark { transition: transform 0.1s ease-out; }
+.brand:active .brand-mark { transform: scale(0.94); }
 
 .brand-mark {
   display: block;
   width: 32px;
   height: 32px;
   flex: none;
+  border-radius: 9.5px;
+  box-shadow: 0 6px 14px -6px rgba(79, 91, 255, 0.7);
 }
 
 /* Sidebar */
