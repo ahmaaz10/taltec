@@ -106,3 +106,11 @@ Yes, fixed
 ```
 
 **Change:** No code changes; confirmed the card colour buttons now show correctly.
+
+## 12.
+
+```
+send money profile hover or new hover is bugged other than that u can start other pages with agents
+```
+
+**Change:** Fixed the clipped hover ring on the send money contacts and the "New" button; five agents rebuilt `wallet.html`, `transaction-detail.html`, `profile.html`, `settings.html` and `help-center.html` in the Taltec design (with a working FAQ search and in-page form confirmation); deleted the old stylesheet, `scripts/custom.js` and the unused images; raised two text contrast values after a design check.

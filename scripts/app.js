@@ -146,6 +146,37 @@
       $(this).closest('form').removeClass('was-validated').find('.form-status').text('');
     });
 
+    // Help center: filter the questions as you type; the top bar search
+    // arrives here as ?q=...
+    var $faqSearch = $('[data-faq-search]');
+    if ($faqSearch.length) {
+      var $faqInput = $faqSearch.find('input[name="q"]');
+      var $faqItems = $('[data-faq-item]');
+      var $faqEmpty = $('[data-faq-empty]');
+
+      var applyFaqFilter = function () {
+        var query = $.trim($faqInput.val()).toLowerCase();
+        var shown = 0;
+        $faqItems.each(function () {
+          var match = !query || $(this).text().toLowerCase().indexOf(query) !== -1;
+          this.hidden = !match;
+          if (match) shown++;
+        });
+        $faqEmpty.prop('hidden', shown > 0);
+      };
+
+      $faqSearch.on('submit', function (event) { event.preventDefault(); });
+      $faqInput.on('input', applyFaqFilter);
+
+      var presetMatch = /[?&]q=([^&]*)/.exec(window.location.search);
+      if (presetMatch) {
+        try {
+          $faqInput.val(decodeURIComponent(presetMatch[1].replace(/\+/g, ' ')));
+        } catch (e) { /* malformed query string: ignore */ }
+        applyFaqFilter();
+      }
+    }
+
     // Current year in the footer
     $('[data-year]').text(new Date().getFullYear());
   });

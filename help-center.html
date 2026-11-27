@@ -1,358 +1,320 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description" content="Answers to common Taltec questions about adding money, transfers, fees, cards and your account, plus ways to contact support.">
+        <meta name="author" content="Ismayil Ahmedov">
+        <meta name="theme-color" content="#000000">
 
-        <meta name="description" content="">
-        <meta name="author" content="">
+        <title>Help center · Taltec</title>
 
-        <title>Mini Finance - Help Center</title>
+        <script src="scripts/theme.js?v=5"></script>
 
-        <!-- CSS FILES -->      
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-        <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <link href="css/bootstrap.min.css" rel="stylesheet">
-
         <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="css/taltec.css?v=5" rel="stylesheet">
 
-        <link href="css/tooplate-mini-finance.css" rel="stylesheet">
-<!--
-
-Tooplate 2135 Mini Finance
-
-https://www.tooplate.com/view/2135-mini-finance
-
-Bootstrap 5 Dashboard Admin Template
-
--->
+        <!-- Three.js comes from a CDN; scripts/scenes.js imports it on demand -->
+        <script type="importmap">
+            { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+        </script>
     </head>
-    
+
     <body>
-        <header class="navbar sticky-top flex-md-nowrap">
-            <div class="col-md-3 col-lg-3 me-0 px-3 fs-6">
-                <a class="navbar-brand" href="index.html">
-                    <i class="bi-box"></i>
-                    Mini Finance
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <div class="app">
+            <aside class="sidebar">
+                <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#3f5bff"/>
+                                <stop offset="1" stop-color="#a05cff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="32" height="32" rx="9" fill="url(#brand-g)"/>
+                        <path d="M9 10.5h14M16 10.5V23" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand-name">Taltec</span>
                 </a>
-            </div>
 
-            <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <form class="custom-form header-form ms-lg-3 ms-md-3 me-lg-auto me-md-auto order-2 order-lg-0 order-md-0" action="#" method="get" role="form">
-                <input class="form-control" name="search" type="text" placeholder="Search" aria-label="Search">
-            </form>
-
-            <div class="navbar-nav me-lg-2">
-                <div class="nav-item text-nowrap d-flex align-items-center">
-                    <div class="dropdown ps-3">
-                        <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi-bell"></i>
-                            <span class="position-absolute start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
-                                <span class="visually-hidden">New alerts</span>
-                            </span>
-                        </a>
-
-                        <ul class="dropdown-menu notifications-block-wrap bg-white shadow">
-                            <small>Notifications</small>
-
-                            <li class="notifications-block border-bottom pb-2 mb-2">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-success">
-                                        <i class="notifications-icon bi-check-circle-fill"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Your account has been created successfuly.</span>
-
-                                        <p>12 days ago</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li class="notifications-block border-bottom pb-2 mb-2">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-info">
-                                        <i class="notifications-icon bi-folder"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Please check. We have sent a Daily report.</span>
-
-                                        <p>10 days ago</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li class="notifications-block">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-danger">
-                                        <i class="notifications-icon bi-question-circle"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Account verification failed.</span>
-
-                                        <p>1 hour ago</p>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="dropdown ps-1">
-                        <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi-three-dots-vertical"></i>
-                        </a>
-
-                        <div class="dropdown-menu dropdown-menu-social bg-white shadow">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/search.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Google</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/spotify.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Spotify</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/telegram.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Telegram</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/snapchat.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Snapchat</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/tiktok.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Tiktok</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/youtube.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Youtube</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="dropdown px-3">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/medium-shot-happy-man-smiling.jpg" class="profile-image img-fluid" alt="">
-                        </a>
-                        <ul class="dropdown-menu bg-white shadow">
-                            <li>
-                                <div class="dropdown-menu-profile-thumb d-flex">
-                                    <img src="images/medium-shot-happy-man-smiling.jpg" class="profile-image img-fluid me-3" alt="">
-
-                                    <div class="d-flex flex-column">
-                                        <small>Thomas</small>
-                                        <a href="#">thomas@site.com</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="profile.html">
-                                    <i class="bi-person me-2"></i>
-                                    Profile
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="settings.html">
-                                    <i class="bi-gear me-2"></i>
-                                    Settings
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="help-center.html">
-                                    <i class="bi-question-circle me-2"></i>
-                                    Help
-                                </a>
-                            </li>
-
-                            <li class="border-top mt-3 pt-2 mx-4">
-                                <a class="dropdown-item ms-0 me-0" href="#">
-                                    <i class="bi-box-arrow-left me-2"></i>
-                                    Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div class="container-fluid">
-            <div class="row">
-                <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block sidebar collapse">
-                    <div class="position-sticky py-4 px-3 sidebar-sticky">
-                        <ul class="nav flex-column h-100">
-                            <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="index.html">
-                                    <i class="bi-house-fill me-2"></i>
-                                    Overview
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="wallet.html">
-                                    <i class="bi-wallet me-2"></i>
-                                    My Wallet
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="profile.html">
-                                    <i class="bi-person me-2"></i>
-                                    Profile
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="settings.html">
-                                    <i class="bi-gear me-2"></i>
-                                    Settings
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link active" href="help-center.html">
-                                    <i class="bi-question-circle me-2"></i>
-                                    Help Center
-                                </a>
-                            </li>
-
-                            <li class="nav-item featured-box mt-lg-5 mt-4 mb-4">
-                                <img src="images/credit-card.png" class="img-fluid" alt="">
-
-                                <a class="btn custom-btn" href="#">Upgrade</a>
-                            </li>
-
-                            <li class="nav-item border-top mt-auto pt-2">
-                                <a class="nav-link" href="#">
-                                    <i class="bi-box-arrow-left me-2"></i>
-                                    Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                <nav class="side-nav" aria-label="Main">
+                    <a class="side-link" href="index.html" title="Overview">
+                        <i class="bi-grid-1x2-fill" aria-hidden="true"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a class="side-link" href="wallet.html" title="Wallet">
+                        <i class="bi-wallet2" aria-hidden="true"></i>
+                        <span>Wallet</span>
+                    </a>
+                    <a class="side-link" href="profile.html" title="Profile">
+                        <i class="bi-person" aria-hidden="true"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a class="side-link" href="settings.html" title="Settings">
+                        <i class="bi-gear" aria-hidden="true"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a class="side-link is-active" href="help-center.html" aria-current="page" title="Help center">
+                        <i class="bi-question-circle" aria-hidden="true"></i>
+                        <span>Help center</span>
+                    </a>
                 </nav>
 
-                <main class="main-wrapper col-md-9 ms-sm-auto py-4 col-lg-9 px-md-4 border-start">
-                    <div class="title-group mb-3">
-                        <h1 class="h2 mb-0">How can we help?</h1>
-                    </div>
+                <div class="sidebar-foot">
+                    <a class="side-link" href="#" title="Log out">
+                        <i class="bi-box-arrow-left" aria-hidden="true"></i>
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </aside>
 
-                    <div class="row my-4">
-                        <div class="col-lg-7 col-12">
-                            <div class="custom-block bg-white">
-                                <form class="custom-form search-form" action="#" method="post" role="form">
-                                    <div class="row">
-                                        <div class="col-lg-12 mb-2">
-                                            <h6>Search for the topics</h6>
-                                        </div>
+            <div class="app-main">
+                <header class="topbar">
+                    <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="brand-g-top" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#3f5bff"/>
+                                    <stop offset="1" stop-color="#a05cff"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="32" height="32" rx="9" fill="url(#brand-g-top)"/>
+                            <path d="M9 10.5h14M16 10.5V23" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="brand-name">Taltec</span>
+                    </a>
 
-                                        <div class="col-lg-8 col-md-8 col-12">
-                                            <input class="form-control mb-lg-0 mb-md-0" name="search" type="text" placeholder="Search" aria-label="Search">
-                                        </div>
+                    <form class="search" action="help-center.html" method="get" role="search">
+                        <i class="bi-search" aria-hidden="true"></i>
+                        <input name="q" type="search" placeholder="Search transactions and help" aria-label="Search transactions and help">
+                    </form>
 
-                                        <div class="col-lg-4 col-md-4 col-12">
-                                            <button type="submit" class="form-control">
-                                                Submit
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
+                    <div class="topbar-actions">
+                        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+                            <i class="bi-sun" aria-hidden="true"></i>
+                            <i class="bi-moon-stars" aria-hidden="true"></i>
+                        </button>
 
-                            <div class="custom-block custom-block-faq">
-                                <h5 class="mb-4">Frequently Asked Questions</h5>
-
-                                <strong class="d-block mb-2">What is Mini Finance Template?</strong>
-
-                                <p>Mini Finance Template includes total 6 HTML pages for your customizations. It is free of charge provided by Tooplate website.</p>
-                                
-                                <strong class="d-block mt-3 mb-2">What is Free HTML Template?</strong>
-
-                                <p>Free HTML Template is a ready-made web page based on HTML CSS codes.</p>
-
-                                <strong class="d-block mt-3 mb-2">What is the best code editor?</strong>
-
-                                <p>Popular code editors are Dreamweaver, Notepad++, Visual Studio Code, Rapid CSS, Sublime Text and Atom to edit HTML CSS JS codes and put in your own web contents.</p>
-
-                                 <strong class="d-block mt-3 mb-2">Are all templates free to download?</strong>
-
-                                 <p>Yes, all CSS templates are 100% free to download and use for your websites. You can also use them for learning HTML, CSS, and JavaScripts.</p>
-                            </div>
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 new">
+                                <i class="bi-bell" aria-hidden="true"></i>
+                                <span class="dot"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end notifications-menu">
+                                <li class="menu-title">Notifications</li>
+                                <li>
+                                    <a class="dropdown-item notice" href="transaction-detail.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-arrow-down-left text-good" aria-hidden="true"></i></span>
+                                        <span class="notice-body">You received $280 from Store<span>1 hour ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="wallet.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-file-earmark-text" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your October statement is ready<span>10 days ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="profile.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-shield-check" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your identity is verified<span>12 days ago</span></span>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
 
-                        <div class="col-lg-5 col-12">
-                            <div class="custom-block custom-block-contact">
-                                <h6 class="mb-4">Still can’t find what you looking for?</h6>
+                        <div class="dropdown">
+                            <button class="avatar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                                <span class="avatar" aria-hidden="true">IA</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li class="menu-user">
+                                    <span class="avatar" aria-hidden="true">IA</span>
+                                    <span>
+                                        <strong class="d-block">Ismayil Ahmedov</strong>
+                                        <span class="text-3 small-text">ismayil@taltec.example</span>
+                                    </span>
+                                </li>
+                                <li><a class="dropdown-item" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a></li>
+                                <li><a class="dropdown-item" href="help-center.html"><i class="bi-question-circle" aria-hidden="true"></i>Help center</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi-box-arrow-left" aria-hidden="true"></i>Log out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
 
-                                <p>
-                                    <strong>Call us:</strong>
-                                    <a href="tel: 305-240-9671" class="ms-2">
-                                        (60) 
-                                        305-240-9671
-                                    </a>
-                                </p>
+                <main class="content" id="main">
+                    <section class="page-hero" aria-labelledby="page-title">
+                        <div class="aurora" data-scene="aurora" aria-hidden="true"></div>
+                        <div class="wrap">
+                            <h1 id="page-title">Help center</h1>
+                            <p class="lede">Search the common questions or get in touch.</p>
 
-                                <a href="#" class="btn custom-btn custom-btn-bg-white mt-3">
-                                    Chat with us
-                                </a>
+                            <form class="search help-search" role="search" data-faq-search action="help-center.html" method="get">
+                                <i class="bi-search" aria-hidden="true"></i>
+                                <input type="search" name="q" placeholder="Search help" aria-label="Search help" autocomplete="off">
+                            </form>
+                        </div>
+                    </section>
+
+                    <div class="page-body">
+                        <div class="wrap grid grid-2">
+                            <section class="panel" aria-labelledby="faq-title">
+                                <div class="panel-head">
+                                    <h2 id="faq-title">Common questions</h2>
+                                </div>
+
+                                <div class="accordion" id="faq">
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">How do I add money to my account?</button>
+                                    </h3>
+                                    <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                                        <div class="accordion-body">Open <a href="wallet.html">Wallet</a> and choose Add. Pick a bank transfer or your card, enter the amount and confirm. Card top-ups appear straight away.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">How long do transfers take?</button>
+                                    </h3>
+                                    <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Transfers between Taltec accounts arrive within seconds. Bank transfers take up to one working day, and international transfers can take up to three. You can follow each one in <a href="wallet.html">Wallet</a>.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">What fees does Taltec charge?</button>
+                                    </h3>
+                                    <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Sending and receiving money in your own currency is free. Currency exchange carries a small margin that you see before you confirm. Fees are always shown on the confirmation screen.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">What should I do if I lose my card?</button>
+                                    </h3>
+                                    <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Freeze it right away with the Freeze button under your card on the Overview page. A frozen card cannot be used, and you can unfreeze it if you find it again. If it is gone for good, contact us to order a replacement.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">How do I change my currency?</button>
+                                    </h3>
+                                    <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Go to <a href="settings.html">Settings</a> and pick a new main currency. Your existing balances stay as they are, and new transactions are shown in the currency you choose.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6" aria-expanded="false" aria-controls="faq-6">Can I hide my balance?</button>
+                                    </h3>
+                                    <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Yes. Select the eye button next to your total balance on the Overview page and the figure is replaced with dots. Select it again to show it.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-7" aria-expanded="false" aria-controls="faq-7">How do I switch between light and dark theme?</button>
+                                    </h3>
+                                    <div id="faq-7" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Use the sun and moon button in the top bar, or choose a theme in <a href="settings.html">Settings</a>. Taltec remembers your choice on this device.</div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-faq-item>
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-8" aria-expanded="false" aria-controls="faq-8">How do I close my account?</button>
+                                    </h3>
+                                    <div id="faq-8" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                        <div class="accordion-body">Withdraw or transfer your remaining balance first, then contact us using the form on this page. We confirm your identity and close the account within five working days. Your details are in your <a href="profile.html">Profile</a>.</div>
+                                    </div>
+                                </div>
+                                </div>
+                                <p class="text-3" data-faq-empty hidden>No questions match your search. Try other words or contact us.</p>
+                            </section>
+
+                            <div class="stack">
+                                <section class="panel panel-flush" aria-labelledby="contact-title">
+                                    <div class="panel-head">
+                                        <h2 id="contact-title">Contact us</h2>
+                                    </div>
+
+                                    <ul class="list">
+                                        <li>
+                                            <a class="row-item" href="tel:+37255550142">
+                                                <span class="avatar avatar-icon"><i class="bi-telephone" aria-hidden="true"></i></span>
+                                                <span class="row-main"><span class="row-title">Call</span><span class="row-sub">+372 5555 0142, weekdays 9 to 18</span></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="row-item" href="mailto:support@taltec.example">
+                                                <span class="avatar avatar-icon"><i class="bi-envelope" aria-hidden="true"></i></span>
+                                                <span class="row-main"><span class="row-title">Email</span><span class="row-sub">We reply within one working day</span></span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="panel" aria-labelledby="message-title">
+                                    <div class="panel-head">
+                                        <h2 id="message-title">Send a message</h2>
+                                    </div>
+
+                                    <form data-demo-form data-success="Message sent" novalidate>
+                                        <div class="field">
+                                            <label for="msg-subject">Subject</label>
+                                            <input class="form-control" id="msg-subject" name="subject" type="text" required>
+                                            <p class="field-error">Add a subject</p>
+                                        </div>
+                                        <div class="field">
+                                            <label for="msg-body">Message</label>
+                                            <textarea class="form-control" id="msg-body" name="message" rows="5" required></textarea>
+                                            <p class="field-error">Write your message</p>
+                                        </div>
+                                        <div class="field">
+                                            <button class="btn btn-primary" type="submit">Send message</button>
+                                        </div>
+                                        <p class="form-status" role="status"></p>
+                                    </form>
+                                </section>
                             </div>
                         </div>
                     </div>
 
                     <footer class="site-footer">
-                        <div class="container">
-                            <div class="row">
-                                
-                                <div class="col-lg-12 col-12">
-                                    <p class="copyright-text">Copyright © Mini Finance 2048 
-                                    - Design: <a rel="sponsored" href="https://www.tooplate.com" target="_blank">Tooplate</a></p>
-                                </div>
+                        <p>© <span data-year>2026</span> Taltec. A university project by Ismayil Ahmedov, based on a <a rel="noopener" href="https://www.tooplate.com" target="_blank">Tooplate</a> template.</p>
 
-                            </div>
-                        </div>
+                        <!-- Social profiles: placeholder links until the real URLs are provided -->
+                        <ul class="social" aria-label="Social profiles">
+                            <li><a href="#" aria-label="GitHub"><i class="bi-github" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="LinkedIn"><i class="bi-linkedin" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="Instagram"><i class="bi-instagram" aria-hidden="true"></i></a></li>
+                        </ul>
                     </footer>
                 </main>
-
             </div>
+
+            <nav class="tabbar" aria-label="Main">
+                <a class="tab-link" href="index.html"><i class="bi-grid-1x2-fill" aria-hidden="true"></i>Overview</a>
+                <a class="tab-link" href="wallet.html"><i class="bi-wallet2" aria-hidden="true"></i>Wallet</a>
+                <a class="tab-link" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a>
+                <a class="tab-link" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a>
+                <a class="tab-link is-active" href="help-center.html" aria-current="page"><i class="bi-question-circle" aria-hidden="true"></i>Help</a>
+            </nav>
         </div>
 
-        <!-- JAVASCRIPT FILES -->
         <script src="scripts/jquery.min.js"></script>
         <script src="scripts/bootstrap.bundle.min.js"></script>
-        <script src="scripts/custom.js"></script>
-
+        <script src="scripts/app.js?v=5"></script>
+        <script src="scripts/scenes.js?v=5"></script>
     </body>
 </html>

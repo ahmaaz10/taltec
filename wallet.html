@@ -1,700 +1,464 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description" content="Your Taltec wallet: balance history, full transaction list, and a quick way to send money.">
+        <meta name="author" content="Ismayil Ahmedov">
+        <meta name="theme-color" content="#000000">
 
-        <meta name="description" content="">
-        <meta name="author" content="">
+        <title>Wallet · Taltec</title>
 
-        <title>Mini Finance - Wallet Page</title>
+        <script src="scripts/theme.js?v=5"></script>
 
-        <!-- CSS FILES -->      
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-        <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <link href="css/bootstrap.min.css" rel="stylesheet">
-
         <link href="css/bootstrap-icons.css" rel="stylesheet">
-
         <link href="css/apexcharts.css" rel="stylesheet">
+        <link href="css/taltec.css?v=5" rel="stylesheet">
 
-        <link href="css/tooplate-mini-finance.css" rel="stylesheet">
-<!--
-
-Tooplate 2135 Mini Finance
-
-https://www.tooplate.com/view/2135-mini-finance
-
-Bootstrap 5 Dashboard Admin Template
-
--->
+        <!-- Three.js comes from a CDN; scripts/scenes.js imports it on demand -->
+        <script type="importmap">
+            { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+        </script>
     </head>
-    
+
     <body>
-        <header class="navbar sticky-top flex-md-nowrap">
-            <div class="col-md-3 col-lg-3 me-0 px-3 fs-6">
-                <a class="navbar-brand" href="index.html">
-                    <i class="bi-box"></i>
-                    Mini Finance
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <div class="app">
+            <aside class="sidebar">
+                <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#3f5bff"/>
+                                <stop offset="1" stop-color="#a05cff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="32" height="32" rx="9" fill="url(#brand-g)"/>
+                        <path d="M9 10.5h14M16 10.5V23" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand-name">Taltec</span>
                 </a>
-            </div>
 
-            <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <form class="custom-form header-form ms-lg-3 ms-md-3 me-lg-auto me-md-auto order-2 order-lg-0 order-md-0" action="#" method="get" role="form">
-                <input class="form-control" name="search" type="text" placeholder="Search" aria-label="Search">
-            </form>
-
-            <div class="navbar-nav me-lg-2">
-                <div class="nav-item text-nowrap d-flex align-items-center">
-                    <div class="dropdown ps-3">
-                        <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi-bell"></i>
-                            <span class="position-absolute start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
-                                <span class="visually-hidden">New alerts</span>
-                            </span>
-                        </a>
-
-                        <ul class="dropdown-menu notifications-block-wrap bg-white shadow">
-                            <small>Notifications</small>
-
-                            <li class="notifications-block border-bottom pb-2 mb-2">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-success">
-                                        <i class="notifications-icon bi-check-circle-fill"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Your account has been created successfuly.</span>
-
-                                        <p>12 days ago</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li class="notifications-block border-bottom pb-2 mb-2">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-info">
-                                        <i class="notifications-icon bi-folder"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Please check. We have sent a Daily report.</span>
-
-                                        <p>10 days ago</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li class="notifications-block">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="notifications-icon-wrap bg-danger">
-                                        <i class="notifications-icon bi-question-circle"></i>
-                                    </div>
-
-                                    <div>
-                                        <span>Account verification failed.</span>
-
-                                        <p>1 hour ago</p>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="dropdown ps-1">
-                        <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi-three-dots-vertical"></i>
-                        </a>
-
-                        <div class="dropdown-menu dropdown-menu-social bg-white shadow">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/search.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Google</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/spotify.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Spotify</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/telegram.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Telegram</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/snapchat.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Snapchat</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/tiktok.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Tiktok</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="col-lg-4 col-md-4 col-4">
-                                        <a class="dropdown-item text-center" href="#">
-                                            <img src="images/social/youtube.png" class="profile-image img-fluid" alt="">
-                                            <span class="d-block">Youtube</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="dropdown px-3">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/medium-shot-happy-man-smiling.jpg" class="profile-image img-fluid" alt="">
-                        </a>
-                        <ul class="dropdown-menu bg-white shadow">
-                            <li>
-                                <div class="dropdown-menu-profile-thumb d-flex">
-                                    <img src="images/medium-shot-happy-man-smiling.jpg" class="profile-image img-fluid me-3" alt="">
-
-                                    <div class="d-flex flex-column">
-                                        <small>Thomas</small>
-                                        <a href="#">thomas@site.com</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="profile.html">
-                                    <i class="bi-person me-2"></i>
-                                    Profile
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="settings.html">
-                                    <i class="bi-gear me-2"></i>
-                                    Settings
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="help-center.html">
-                                    <i class="bi-question-circle me-2"></i>
-                                    Help
-                                </a>
-                            </li>
-
-                            <li class="border-top mt-3 pt-2 mx-4">
-                                <a class="dropdown-item ms-0 me-0" href="#">
-                                    <i class="bi-box-arrow-left me-2"></i>
-                                    Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div class="container-fluid">
-            <div class="row">
-                <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block sidebar collapse">
-                    <div class="position-sticky py-4 px-3 sidebar-sticky">
-                        <ul class="nav flex-column h-100">
-                            <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="index.html">
-                                    <i class="bi-house-fill me-2"></i>
-                                    Overview
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link active" href="wallet.html">
-                                    <i class="bi-wallet me-2"></i>
-                                    My Wallet
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="profile.html">
-                                    <i class="bi-person me-2"></i>
-                                    Profile
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="settings.html">
-                                    <i class="bi-gear me-2"></i>
-                                    Settings
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="help-center.html">
-                                    <i class="bi-question-circle me-2"></i>
-                                    Help Center
-                                </a>
-                            </li>
-
-                            <li class="nav-item featured-box mt-lg-5 mt-4 mb-4">
-                                <img src="images/credit-card.png" class="img-fluid" alt="">
-
-                                <a class="btn custom-btn" href="#">Upgrade</a>
-                            </li>
-
-                            <li class="nav-item border-top mt-auto pt-2">
-                                <a class="nav-link" href="#">
-                                    <i class="bi-box-arrow-left me-2"></i>
-                                    Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                <nav class="side-nav" aria-label="Main">
+                    <a class="side-link" href="index.html" title="Overview">
+                        <i class="bi-grid-1x2-fill" aria-hidden="true"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a class="side-link is-active" href="wallet.html" aria-current="page" title="Wallet">
+                        <i class="bi-wallet2" aria-hidden="true"></i>
+                        <span>Wallet</span>
+                    </a>
+                    <a class="side-link" href="profile.html" title="Profile">
+                        <i class="bi-person" aria-hidden="true"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a class="side-link" href="settings.html" title="Settings">
+                        <i class="bi-gear" aria-hidden="true"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a class="side-link" href="help-center.html" title="Help center">
+                        <i class="bi-question-circle" aria-hidden="true"></i>
+                        <span>Help center</span>
+                    </a>
                 </nav>
 
-                <main class="main-wrapper col-md-9 ms-sm-auto py-4 col-lg-9 px-md-4 border-start">
-                    <div class="title-group mb-3">
-                        <h1 class="h2 mb-0">Wallet</h1>
+                <div class="sidebar-foot">
+                    <a class="side-link" href="#" title="Log out">
+                        <i class="bi-box-arrow-left" aria-hidden="true"></i>
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </aside>
+
+            <div class="app-main">
+                <header class="topbar">
+                    <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="brand-g-top" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#3f5bff"/>
+                                    <stop offset="1" stop-color="#a05cff"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="32" height="32" rx="9" fill="url(#brand-g-top)"/>
+                            <path d="M9 10.5h14M16 10.5V23" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="brand-name">Taltec</span>
+                    </a>
+
+                    <form class="search" action="help-center.html" method="get" role="search">
+                        <i class="bi-search" aria-hidden="true"></i>
+                        <input name="q" type="search" placeholder="Search transactions and help" aria-label="Search transactions and help">
+                    </form>
+
+                    <div class="topbar-actions">
+                        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+                            <i class="bi-sun" aria-hidden="true"></i>
+                            <i class="bi-moon-stars" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 new">
+                                <i class="bi-bell" aria-hidden="true"></i>
+                                <span class="dot"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end notifications-menu">
+                                <li class="menu-title">Notifications</li>
+                                <li>
+                                    <a class="dropdown-item notice" href="transaction-detail.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-arrow-down-left text-good" aria-hidden="true"></i></span>
+                                        <span class="notice-body">You received $280 from Store<span>1 hour ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="wallet.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-file-earmark-text" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your October statement is ready<span>10 days ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="profile.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-shield-check" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your identity is verified<span>12 days ago</span></span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="avatar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                                <span class="avatar" aria-hidden="true">IA</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li class="menu-user">
+                                    <span class="avatar" aria-hidden="true">IA</span>
+                                    <span>
+                                        <strong class="d-block">Ismayil Ahmedov</strong>
+                                        <span class="text-3 small-text">ismayil@taltec.example</span>
+                                    </span>
+                                </li>
+                                <li><a class="dropdown-item" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a></li>
+                                <li><a class="dropdown-item" href="help-center.html"><i class="bi-question-circle" aria-hidden="true"></i>Help center</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi-box-arrow-left" aria-hidden="true"></i>Log out</a></li>
+                            </ul>
+                        </div>
                     </div>
-
-                    <div class="row my-4">
-                        <div class="col-lg-12 col-12">
-                            <div class="custom-block bg-white">
-                                <h5 class="mb-4">Account Activities</h5>
-
-                                <div class="table-responsive">
-                                    <table class="account-table table">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">Date</th>
-
-                                                <th scope="col">Time</th>
-
-                                                <th scope="col">Description</th>
-
-                                                <th scope="col">Payment Type</th>
-
-                                                <th scope="col">Amount</th>
-
-                                                <th scope="col">Balance</th>
-
-                                                <th scope="col">Status</th>
-
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-                                            <tr>
-                                                <td scope="row">July 5, 2023</td>
-
-                                                <td scope="row">10:00 PM</td>
-
-                                                <td scope="row">Shopping</td>
-
-                                                <td scope="row">C2C Transfer</td>
-
-                                                <td class="text-danger" scope="row">
-                                                    <span class="me-1">-</span>
-                                                    $100.00
-                                                </td>
-
-                                                <td scope="row">$5,500.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-danger">
-                                                        Pending
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">July 2, 2023</td>
-
-                                                <td scope="row">10:42 AM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                    <span class="me-1">+</span>
-                                                    $250
-                                                </td>
-
-                                                <td scope="row">$5,600.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">June 28, 2023</td>
-
-                                                <td scope="row">8:20 PM</td>
-
-                                                <td scope="row">Billing</td>
-
-                                                <td scope="row">Goverment</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$50</td>
-
-                                                <td scope="row">$5,350.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">June 24, 2023</td>
-
-                                                <td scope="row">10:48 PM</td>
-
-                                                <td scope="row">Shopee</td>
-
-                                                <td scope="row">QR Code</td>
-
-                                                <td class="text-danger" scope="row">
-                                                <span class="me-2">-</span>$380</td>
-
-                                                <td scope="row">$5,300.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-dark">
-                                                        Cancelled
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">June 12, 2023</td>
-
-                                                <td scope="row">12:30 AM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$250</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">May 31, 2023</td>
-
-                                                <td scope="row">2:40 PM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$50</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">May 22, 2023</td>
-
-                                                <td scope="row">8:50 AM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$50</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">May 20, 2023</td>
-
-                                                <td scope="row">6:45 PM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-danger" scope="row">
-                                                <span class="me-2">-</span>$500</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-danger">
-                                                        Pending
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">April 28, 2023</td>
-
-                                                <td scope="row">11:20 AM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$856</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-success">
-                                                        Success
-                                                    </span>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td scope="row">April 16, 2023</td>
-
-                                                <td scope="row">11:00 PM</td>
-
-                                                <td scope="row">Food Delivery</td>
-
-                                                <td scope="row">Mobile Reload</td>
-
-                                                <td class="text-success" scope="row">
-                                                <span class="me-2">+</span>$50</td>
-
-                                                <td scope="row">$4,920.00</td>
-
-                                                <td scope="row">
-                                                    <span class="badge text-bg-danger">
-                                                        Pending
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                </header>
+
+                <main class="content" id="main">
+                    <section class="page-hero" aria-labelledby="page-title">
+                        <div class="aurora" data-scene="aurora" aria-hidden="true"></div>
+
+                        <div class="wrap hero-split">
+                            <div>
+                                <h1 id="page-title">Wallet</h1>
+
+                                <p class="balance-label">
+                                    Balance
+                                    <button class="icon-btn" type="button" data-balance-toggle aria-pressed="false" aria-label="Hide balance">
+                                        <i class="bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </p>
+                                <p class="balance-figure" data-balance>$5,500<span class="cents">.00</span></p>
+                                <p class="balance-meta"><span>Main account in US dollars</span></p>
+
+                                <ul class="actions">
+                                    <li>
+                                        <a class="action" href="#send-money">
+                                            <span class="action-icon"><i class="bi-plus-lg" aria-hidden="true"></i></span>
+                                            Add
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="action" href="#send-money">
+                                            <span class="action-icon"><i class="bi-send" aria-hidden="true"></i></span>
+                                            Send
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="action" href="#send-money">
+                                            <span class="action-icon"><i class="bi-arrow-down-left" aria-hidden="true"></i></span>
+                                            Request
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="action" href="wallet.html">
+                                            <span class="action-icon"><i class="bi-qr-code-scan" aria-hidden="true"></i></span>
+                                            Scan
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <button class="card3d" type="button" data-scene="card" aria-pressed="false"
+                                        aria-label="Taltec card ending 2560, valid through 12/28. Flip card."
+                                        data-holder="Ismayil Ahmedov" data-last4="2560" data-expiry="12/28"
+                                        data-number="4921 7730 0184 2560" data-cvv="418"
+                                        data-skin="violet" data-details="false" data-frozen="false">
+                                    <span class="card-face">
+                                        <span class="card-face-top">Taltec <i class="bi-wifi" aria-hidden="true"></i></span>
+                                        <span class="card-face-number" data-card-number>•••• •••• •••• 2560</span>
+                                        <span class="card-face-bottom">
+                                            <span><span>Card holder</span>Ismayil Ahmedov</span>
+                                            <span><span>Valid thru</span>12/28</span>
+                                        </span>
+                                    </span>
+                                </button>
+
+                                <div class="card-tools">
+                                    <button class="btn btn-soft btn-sm" type="button" data-card-action="details" aria-pressed="false">
+                                        <i class="bi-eye" aria-hidden="true"></i><span>Show details</span>
+                                    </button>
+                                    <button class="btn btn-soft btn-sm" type="button" data-card-action="frozen" aria-pressed="false">
+                                        <i class="bi-snow" aria-hidden="true"></i><span>Freeze</span>
+                                    </button>
+                                    <span class="skins" role="group" aria-label="Card colour">
+                                        <button class="skin skin-violet" type="button" data-card-skin="violet" aria-pressed="true" aria-label="Violet"></button>
+                                        <button class="skin skin-midnight" type="button" data-card-skin="midnight" aria-pressed="false" aria-label="Midnight"></button>
+                                        <button class="skin skin-graphite" type="button" data-card-skin="graphite" aria-pressed="false" aria-label="Graphite"></button>
+                                    </span>
                                 </div>
-
-                                <nav aria-label="Page navigation example">
-                                        <ul class="pagination justify-content-center mb-0">
-                                            <li class="page-item">
-                                                <a class="page-link" href="#" aria-label="Previous">
-                                                    <span aria-hidden="true">Prev</span>
-                                                </a>
-                                            </li>
-
-                                            <li class="page-item active" aria-current="page">
-                                                <a class="page-link" href="#">1</a>
-                                            </li>
-                                            
-                                            <li class="page-item">
-                                                <a class="page-link" href="#">2</a>
-                                            </li>
-                                            
-                                            <li class="page-item">
-                                                <a class="page-link" href="#">3</a>
-                                            </li>
-
-                                            <li class="page-item">
-                                                <a class="page-link" href="#">4</a>
-                                            </li>
-                                            
-                                            <li class="page-item">
-                                                <a class="page-link" href="#" aria-label="Next">
-                                                    <span aria-hidden="true">Next</span>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </nav>
+                                <p class="card-hint">Drag the card to spin it, or select it to flip.</p>
                             </div>
                         </div>
+                    </section>
 
-                        <div class="col-lg-7 col-12">
-                            <div class="custom-block custom-block-balance">
-                                <small>Your Balance</small>
+                    <div class="page-body">
+                        <div class="wrap grid grid-2">
+                            <div class="stack">
+                                <section class="panel" aria-labelledby="balance-title">
+                                    <div class="panel-head">
+                                        <h2 id="balance-title">Balance over time</h2>
+                                    </div>
+                                    <div class="chart" id="chart-balance"></div>
+                                </section>
 
-                                <h2 class="mt-2 mb-3">$254,800</h2>
-
-                                <div class="custom-block-numbers d-flex align-items-center">
-                                    <span>****</span>
-                                    <span>****</span>
-                                    <span>****</span>
-                                    <p>2560</p>
-                                </div>
-
-                                <div class="d-flex">
-                                    <div>
-                                        <small>Valid Date</small>
-                                        <p>12/2028</p>
+                                <section class="panel panel-flush" aria-labelledby="tx-title">
+                                    <div class="panel-head">
+                                        <h2 id="tx-title">Transactions</h2>
                                     </div>
 
-                                    <div class="ms-auto">
-                                        <small>Card Holder</small>
-                                        <p>Thomas</p>
+                                    <div class="table-scroll">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Description</th>
+                                                    <th scope="col" class="hide-phone">Type</th>
+                                                    <th scope="col" class="t-end">Amount</th>
+                                                    <th scope="col" class="t-end hide-phone">Balance</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>5 Jul 2026<span class="row-sub d-block">10:00 PM</span></td>
+                                                <td><a href="transaction-detail.html">Shopping</a></td>
+                                                <td class="hide-phone">C2C transfer</td>
+                                                <td class="t-end"><span class="amount">−$100.00</span></td>
+                                                <td class="t-end hide-phone">$5,500.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2 Jul 2026<span class="row-sub d-block">10:42 AM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$250.00</span></td>
+                                                <td class="t-end hide-phone">$5,600.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>28 Jun 2026<span class="row-sub d-block">8:20 PM</span></td>
+                                                <td><a href="transaction-detail.html">Billing</a></td>
+                                                <td class="hide-phone">Government</td>
+                                                <td class="t-end"><span class="amount is-in">+$50.00</span></td>
+                                                <td class="t-end hide-phone">$5,350.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>24 Jun 2026<span class="row-sub d-block">10:48 PM</span></td>
+                                                <td><a href="transaction-detail.html">Shopee</a></td>
+                                                <td class="hide-phone">QR code</td>
+                                                <td class="t-end"><span class="amount">−$380.00</span></td>
+                                                <td class="t-end hide-phone">$5,300.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>12 Jun 2026<span class="row-sub d-block">12:30 AM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$250.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>31 May 2026<span class="row-sub d-block">2:40 PM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$50.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>22 May 2026<span class="row-sub d-block">8:50 AM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$50.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>20 May 2026<span class="row-sub d-block">6:45 PM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount">−$500.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>28 Apr 2026<span class="row-sub d-block">11:20 AM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$856.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>16 Apr 2026<span class="row-sub d-block">11:00 PM</span></td>
+                                                <td><a href="transaction-detail.html">Food delivery</a></td>
+                                                <td class="hide-phone">Mobile reload</td>
+                                                <td class="t-end"><span class="amount is-in">+$50.00</span></td>
+                                                <td class="t-end hide-phone">$4,920.00</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
-                                </div>
-                            </div>
 
-                            <div class="custom-block custom-block-bottom d-flex flex-wrap">
-                                <div class="custom-block-bottom-item">
-                                    <a href="#" class="d-flex flex-column">
-                                        <i class="custom-block-icon bi-wallet"></i>
-
-                                        <small>Top up</small>
-                                    </a>
-                                </div>
-
-                                <div class="custom-block-bottom-item">
-                                    <a href="#" class="d-flex flex-column">
-                                        <i class="custom-block-icon bi-upc-scan"></i>
-
-                                        <small>Scan & Pay</small>
-                                    </a>
-                                </div>
-
-                                <div class="custom-block-bottom-item">
-                                    <a href="#" class="d-flex flex-column">
-                                        <i class="custom-block-icon bi-send"></i>
-
-                                        <small>Send</small>
-                                    </a>
-                                </div>
-
-                                <div class="custom-block-bottom-item">
-                                    <a href="#" class="d-flex flex-column">
-                                        <i class="custom-block-icon bi-arrow-down"></i>
-
-                                        <small>Request</small>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-5 col-12">
-                            <div class="custom-block custom-block-transactions">
-                                <h5 class="mb-4">Recent Transactions</h5>
-
-                                <div class="d-flex flex-wrap align-items-center mb-4">
-                                    <div class="d-flex align-items-center">
-                                        <img src="images/profile/senior-man-white-sweater-eyeglasses.jpg" class="profile-image img-fluid" alt="">
-
-                                        <div>
-                                            <p>
-                                                <a href="transaction-detail.html">Daniel Jones</a>
-                                            </p>
-
-                                            <small class="text-muted">C2C Transfer</small>
+                                    <div class="pager">
+                                        <span>Showing 1 to 10 of 48</span>
+                                        <div class="pager-buttons">
+                                            <button class="btn btn-soft btn-sm" type="button" disabled>Previous</button>
+                                            <button class="btn btn-soft btn-sm" type="button">Next</button>
                                         </div>
                                     </div>
-
-                                    <div class="ms-auto">
-                                        <small>05/12/2023</small>
-                                        <strong class="d-block text-danger"><span class="me-1">-</span> $250</strong>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex flex-wrap align-items-center mb-4">
-                                    <div class="d-flex align-items-center">
-                                        <img src="images/profile/young-beautiful-woman-pink-warm-sweater.jpg" class="profile-image img-fluid" alt="">
-
-                                        <div>
-                                            <p>
-                                                <a href="transaction-detail.html">Public Bank</a>
-                                            </p>
-
-                                            <small class="text-muted">Mobile Reload</small>
-                                        </div>
-                                    </div>
-
-                                    <div class="ms-auto">
-                                        <small>22/8/2023</small>
-                                        <strong class="d-block text-success"><span class="me-1">+</span> $280</strong>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex flex-wrap align-items-center">
-                                    <div class="d-flex align-items-center">
-                                        <img src="images/profile/young-woman-with-round-glasses-yellow-sweater.jpg" class="profile-image img-fluid" alt="">
-
-                                        <div>
-                                            <p><a href="transaction-detail.html">Store</a></p>
-
-                                            <small class="text-muted">Payment Received</small>
-                                        </div>
-                                    </div>
-
-                                    <div class="ms-auto">
-                                        <small>22/8/2023</small>
-                                        <strong class="d-block text-success"><span class="me-1">+</span> $280</strong>
-                                    </div>
-                                </div>
+                                </section>
                             </div>
 
+                            <div class="stack">
+                                <section class="panel" id="send-money" aria-labelledby="send-title">
+                                    <div class="panel-head">
+                                        <h2 id="send-title">Send money</h2>
+                                    </div>
+
+                                    <ul class="contacts">
+                                        <li>
+                                            <a class="contact" href="#send-money">
+                                                <span class="avatar avatar-lg avatar-icon"><i class="bi-plus-lg" aria-hidden="true"></i></span>
+                                                New
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="contact" href="#send-money">
+                                                <img class="avatar avatar-lg" src="images/profile/young-woman-with-round-glasses-yellow-sweater.jpg" alt="">
+                                                Store
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="contact" href="#send-money">
+                                                <img class="avatar avatar-lg" src="images/profile/young-beautiful-woman-pink-warm-sweater.jpg" alt="">
+                                                Public Bank
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="contact" href="#send-money">
+                                                <img class="avatar avatar-lg" src="images/profile/senior-man-white-sweater-eyeglasses.jpg" alt="">
+                                                Daniel
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <form class="stack" data-demo-form data-success="Money sent" novalidate>
+                                        <div class="field">
+                                            <label for="send-to">Recipient</label>
+                                            <select class="form-select" id="send-to" name="recipient" required>
+                                                <option value="daniel">Daniel Jones</option>
+                                                <option value="store">Store</option>
+                                                <option value="bank">Public Bank</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label for="send-amount">Amount in USD</label>
+                                            <input class="form-control" id="send-amount" name="amount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="0.00" required>
+                                            <p class="field-error">Enter an amount of at least $1</p>
+                                        </div>
+                                        <div class="field">
+                                            <label for="send-note">Note (optional)</label>
+                                            <input class="form-control" id="send-note" name="note" type="text" maxlength="80">
+                                        </div>
+                                        <button class="btn btn-primary" type="submit">Send money</button>
+                                        <p class="form-status" role="status"></p>
+                                    </form>
+                                </section>
+
+                                <section class="panel panel-flush" aria-labelledby="recent-title">
+                                    <div class="panel-head">
+                                        <h2 id="recent-title">Recent transactions</h2>
+                                    </div>
+
+                                    <ul class="list">
+                                        <li>
+                                            <a class="row-item" href="transaction-detail.html">
+                                                <img class="avatar" src="images/profile/senior-man-white-sweater-eyeglasses.jpg" alt="">
+                                                <span class="row-main"><span class="row-title">Daniel Jones</span><span class="row-sub">Transfer</span></span>
+                                                <span class="row-end"><span class="amount">−$250.00</span><span class="row-sub">12 May</span></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="row-item" href="transaction-detail.html">
+                                                <img class="avatar" src="images/profile/young-beautiful-woman-pink-warm-sweater.jpg" alt="">
+                                                <span class="row-main"><span class="row-title">Public Bank</span><span class="row-sub">Mobile top-up</span></span>
+                                                <span class="row-end"><span class="amount is-in">+$280.00</span><span class="row-sub">22 Aug</span></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="row-item" href="transaction-detail.html">
+                                                <img class="avatar" src="images/profile/young-woman-with-round-glasses-yellow-sweater.jpg" alt="">
+                                                <span class="row-main"><span class="row-title">Store</span><span class="row-sub">Payment received</span></span>
+                                                <span class="row-end"><span class="amount is-in">+$280.00</span><span class="row-sub">22 Aug</span></span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </div>
                         </div>
                     </div>
 
                     <footer class="site-footer">
-                        <div class="container">
-                            <div class="row">
-                                
-                                <div class="col-lg-12 col-12">
-                                    <p class="copyright-text">Copyright © Mini Finance 2048 
-                                    - Design: <a rel="sponsored" href="https://www.tooplate.com" target="_blank">Tooplate</a></p>
-                                </div>
+                        <p>© <span data-year>2026</span> Taltec. A university project by Ismayil Ahmedov, based on a <a rel="noopener" href="https://www.tooplate.com" target="_blank">Tooplate</a> template.</p>
 
-                            </div>
-                        </div>
+                        <!-- Social profiles: placeholder links until the real URLs are provided -->
+                        <ul class="social" aria-label="Social profiles">
+                            <li><a href="#" aria-label="GitHub"><i class="bi-github" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="LinkedIn"><i class="bi-linkedin" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="Instagram"><i class="bi-instagram" aria-hidden="true"></i></a></li>
+                        </ul>
                     </footer>
                 </main>
-
             </div>
+
+            <nav class="tabbar" aria-label="Main">
+                <a class="tab-link" href="index.html"><i class="bi-grid-1x2-fill" aria-hidden="true"></i>Overview</a>
+                <a class="tab-link is-active" href="wallet.html" aria-current="page"><i class="bi-wallet2" aria-hidden="true"></i>Wallet</a>
+                <a class="tab-link" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a>
+                <a class="tab-link" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a>
+                <a class="tab-link" href="help-center.html"><i class="bi-question-circle" aria-hidden="true"></i>Help</a>
+            </nav>
         </div>
 
-        <!-- JAVASCRIPT FILES -->
         <script src="scripts/jquery.min.js"></script>
         <script src="scripts/bootstrap.bundle.min.js"></script>
         <script src="scripts/apexcharts.min.js"></script>
-        <script src="scripts/custom.js"></script>
+        <script src="scripts/app.js?v=5"></script>
+        <script src="scripts/charts.js?v=5"></script>
+        <script src="scripts/scenes.js?v=5"></script>
     </body>
 </html>
