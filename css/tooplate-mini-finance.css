@@ -730,29 +730,29 @@ strong {
   margin-right: 15px;
 }
 
-.custom-block-transations p {
+.custom-block-transactions p {
   font-size: var(--menu-font-size);
   margin-bottom: 0;
 }
 
-.custom-block-transations small {
+.custom-block-transactions small {
   text-transform: none;
 }
 
-.custom-block-transations p a {
+.custom-block-transactions p a {
   color: var(--dark-color);
 }
 
-.custom-block-transations p a:hover {
+.custom-block-transactions p a:hover {
   color: var(--primary-color);
 }
 
-.custom-block-transation-detail h6,
-.custom-block-transation-detail-item p {
+.custom-block-transaction-detail h6,
+.custom-block-transaction-detail-item p {
   font-size: var(--menu-font-size);
 }
 
-.custom-block-transation-detail-item {
+.custom-block-transaction-detail-item {
   flex: auto;
 }
 

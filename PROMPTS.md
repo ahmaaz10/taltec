@@ -26,3 +26,11 @@ First task, cleanup only, don't change the design yet:
 ```
 
 **Change:** Renamed `js/` to `scripts/`, `transation-detail.html` to `transaction-detail.html` and `setting.html` to `settings.html`, updated every script tag and link on all six pages, deleted `js/.DS_Store` and `ABOUT THIS TEMPLATE.txt`, verified that every local link, image, stylesheet, script and font reference resolves, and initialised the git repository.
+
+## 2.
+
+```
+make your agents fix them opus or sonnet ur the head master
+```
+
+**Change:** Delegated to a Sonnet agent, then reviewed its diff: corrected the "Transation" misspelling to "Transaction" in the visible headings and link text on `index.html`, `wallet.html` and `transaction-detail.html`, and renamed the matching CSS classes in the HTML and `css/tooplate-mini-finance.css`.
