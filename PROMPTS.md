@@ -42,3 +42,11 @@ how many pages this project has
 ```
 
 **Change:** No code changes; answered that the project has six pages.
+
+## 4.
+
+```
+what is possible with three.js I want to improve the design improve the performance overall create wonders
+```
+
+**Change:** No code changes; explained what Three.js can add to this site, its limits when opened from disk, its performance cost, and recommended a first feature.
