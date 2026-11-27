@@ -50,3 +50,11 @@ what is possible with three.js I want to improve the design improve the performa
 ```
 
 **Change:** No code changes; explained what Three.js can add to this site, its limits when opened from disk, its performance cost, and recommended a first feature.
+
+## 5.
+
+```
+okay first run a quick planning session. we will improve the design with the skills we have cleaner more premium wise revolut like design ask me questions
+```
+
+**Change:** No code changes; ran a planning session with questions about theme, accent colour, navigation and 3D scope for the redesign.
