@@ -23,21 +23,108 @@
     $(window).on('scroll', onScroll);
     onScroll();
 
-    // Show / hide the balance
+    // Show / hide the balance. The figure is split into characters once, so
+    // CSS can stagger each one out while the masked dots come in.
+    var balances = [];
+    $('[data-balance]').each(function () {
+      var el = this;
+      var index = 0;
+
+      function charSpan(ch) {
+        var span = document.createElement('span');
+        span.className = 'bal-char';
+        span.style.setProperty('--i', index++);
+        span.textContent = ch;
+        return span;
+      }
+
+      function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            child.textContent.split('').forEach(function (ch) { frag.appendChild(charSpan(ch)); });
+            node.replaceChild(frag, child);
+          } else if (child.nodeType === 1) {
+            split(child);
+          }
+        });
+      }
+
+      var real = document.createElement('span');
+      real.className = 'bal-layer bal-real';
+      while (el.firstChild) real.appendChild(el.firstChild);
+      split(real);
+
+      var mask = document.createElement('span');
+      mask.className = 'bal-layer bal-mask is-off';
+      mask.setAttribute('aria-hidden', 'true');
+      index = 0;
+      for (var n = 0; n < 6; n++) mask.appendChild(charSpan('•'));
+
+      var note = document.createElement('span');
+      note.className = 'visually-hidden';
+
+      el.appendChild(real);
+      el.appendChild(mask);
+      el.appendChild(note);
+      el.classList.add('is-split');
+      balances.push({ real: real, mask: mask, note: note });
+    });
+
     $('[data-balance-toggle]').on('click', function () {
       var $btn = $(this);
       var hidden = $btn.attr('aria-pressed') !== 'true';
       $btn.attr('aria-pressed', hidden ? 'true' : 'false')
         .attr('aria-label', hidden ? 'Show balance' : 'Hide balance');
       $btn.find('i').attr('class', hidden ? 'bi-eye-slash' : 'bi-eye');
-      $('[data-balance]').each(function () {
-        var $el = $(this);
-        if (hidden) {
-          $el.data('shown', $el.html()).text('••••••');
-        } else {
-          $el.html($el.data('shown'));
-        }
+      balances.forEach(function (b) {
+        b.real.classList.toggle('is-off', hidden);
+        b.mask.classList.toggle('is-off', !hidden);
+        if (hidden) b.real.setAttribute('aria-hidden', 'true');
+        else b.real.removeAttribute('aria-hidden');
+        b.note.textContent = hidden ? 'Balance hidden' : '';
       });
+    });
+
+    // Card tools: details, freeze and colour. State lives in data attributes
+    // on the card so the CSS fallback and the 3D card both follow it.
+    function cardFor(control) {
+      return $(control).closest('.card-tools').prevAll('.card3d').first();
+    }
+
+    function notifyCard($card) {
+      var card = $card[0];
+      if (!card) return;
+      var shown = card.getAttribute('data-details') === 'true';
+      $card.find('[data-card-number]').text(
+        shown ? card.getAttribute('data-number') : '•••• •••• •••• ' + card.getAttribute('data-last4')
+      );
+      card.dispatchEvent(new CustomEvent('taltec:card'));
+    }
+
+    $('[data-card-action]').on('click', function () {
+      var $btn = $(this);
+      var name = $btn.attr('data-card-action');
+      var $card = cardFor(this);
+      var on = $card.attr('data-' + name) !== 'true';
+      $card.attr('data-' + name, on ? 'true' : 'false');
+      $btn.attr('aria-pressed', on ? 'true' : 'false');
+      if (name === 'details') {
+        $btn.find('span').text(on ? 'Hide details' : 'Show details');
+        $btn.find('i').attr('class', on ? 'bi-eye-slash' : 'bi-eye');
+      } else {
+        $btn.find('span').text(on ? 'Unfreeze' : 'Freeze');
+      }
+      notifyCard($card);
+    });
+
+    $('[data-card-skin]').on('click', function () {
+      var $btn = $(this);
+      var $card = cardFor(this);
+      $card.attr('data-skin', $btn.attr('data-card-skin'));
+      $btn.siblings().attr('aria-pressed', 'false');
+      $btn.attr('aria-pressed', 'true');
+      notifyCard($card);
     });
 
     // Demo forms: validate, then confirm in place instead of leaving the page

@@ -702,9 +702,18 @@ input, textarea { caret-color: var(--accent-solid); }
   transition: background-color 0.15s ease;
 }
 
+button.row-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 a.row-item:hover,
-.row-item.is-interactive:hover,
-.row-item.is-focus {
+button.row-item:hover,
+.row-item.is-active {
   background: var(--surface-2);
   color: var(--ink);
   text-decoration: none;
@@ -1085,6 +1094,20 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
   font-family: var(--font) !important;
 }
 
+.candle-tip {
+  display: grid;
+  gap: 2px;
+  min-width: 9.5rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.candle-tip strong { margin-bottom: 2px; font-weight: 600; }
+.candle-tip span { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-3); }
+.candle-tip b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.candle-tip b.text-good { color: var(--good); }
+.candle-tip b.text-bad { color: var(--bad); }
+
 .apexcharts-legend-text { color: var(--ink-2) !important; font-family: var(--font) !important; }
 
 /* ---------- 5. Dashboard ------------------------------------------------- */
@@ -1122,6 +1145,41 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
 
 .balance-figure .cents { color: var(--ink-3); font-size: 0.5em; letter-spacing: -0.02em; }
 
+/* Hide / show: scripts/app.js splits the figure into characters. Each one
+   tips away and blurs out in turn while the masked dots roll in from below. */
+.balance-figure.is-split { display: grid; justify-content: start; }
+
+.bal-layer {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  perspective: 500px;
+}
+
+.bal-char {
+  display: inline-block;
+  transform-origin: 50% 60%;
+  transition:
+    opacity 0.42s ease calc(var(--i) * 34ms),
+    filter 0.55s var(--ease-out) calc(var(--i) * 34ms),
+    transform 0.75s var(--ease-out) calc(var(--i) * 34ms);
+}
+
+.bal-mask .bal-char { margin-right: 0.06em; color: var(--ink-3); }
+
+.bal-layer.is-off { pointer-events: none; }
+
+.bal-real.is-off .bal-char {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(-0.5em) rotateX(75deg) scale(0.85);
+}
+
+.bal-mask.is-off .bal-char {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(0.5em) rotateX(-75deg) scale(0.85);
+}
+
 .balance-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1142,11 +1200,13 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
   aspect-ratio: 1.42;
   border: 0;
   background: none;
-  cursor: pointer;
-  touch-action: manipulation;
+  cursor: grab;
+  touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
 }
+
+.card3d.is-dragging { cursor: grabbing; }
 
 .card3d::after {
   content: "";
@@ -1159,7 +1219,14 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
   border-radius: 50%;
   background: rgba(63, 91, 255, 0.55);
   filter: blur(28px);
+  /* --card-lift is set by scripts/scenes.js: the shadow shrinks and fades as
+     the card comes off the surface mid-flip */
+  transform: scale(calc(1 - var(--card-lift, 0) * 0.3));
+  opacity: calc(1 - var(--card-lift, 0) * 0.5);
 }
+
+.card3d[data-skin="midnight"]::after { background: rgba(90, 80, 220, 0.5); }
+.card3d[data-skin="graphite"]::after { background: rgba(120, 128, 160, 0.45); }
 
 .card3d canvas {
   position: absolute;
@@ -1213,8 +1280,59 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
 
 .card-face-bottom span { display: block; font-size: 0.6875rem; font-weight: 400; opacity: 0.75; }
 
+.card3d[data-skin="midnight"] .card-face { background: linear-gradient(135deg, #0c0d18, #1a1c36 50%, #3a3190); }
+.card3d[data-skin="graphite"] .card-face { background: linear-gradient(135deg, #2a2d38, #454959 50%, #6c7189); }
+.card3d[data-frozen="true"] .card-face { filter: grayscale(0.7) brightness(1.25); }
+
+.card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.card-tools .btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.skins {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+}
+
+.skin {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.skin::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line-strong);
+  transition: box-shadow 0.15s ease, transform 0.1s ease-out;
+}
+
+.skin:active::before { transform: scale(0.9); }
+.skin[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.skin-violet::before { background: linear-gradient(135deg, #3653ff, #a558ff); }
+.skin-midnight::before { background: linear-gradient(135deg, #0c0d18, #3a3190); }
+.skin-graphite::before { background: linear-gradient(135deg, #2a2d38, #8a90a8); }
+
 .card-hint {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   color: var(--ink-3);
   font-size: 0.8125rem;
   text-align: center;
@@ -1260,6 +1378,64 @@ textarea.form-control { padding: 0.75rem 1rem; min-height: 120px; }
 }
 
 .globe.is-live canvas { opacity: 1; }
+
+.globe-caption {
+  margin-top: var(--space-1);
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  text-align: center;
+  transition: opacity 0.14s ease, filter 0.14s ease;
+}
+
+.globe-caption.is-swapping { opacity: 0; filter: blur(4px); }
+
+/* Market (candlestick) panel */
+
+.market-head { align-items: flex-start; flex-wrap: wrap; }
+
+.market-price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.market-price .chip { letter-spacing: 0; }
+
+.chart-market { min-height: 320px; margin-inline: -0.5rem; }
+
+.pair-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.chip-btn {
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease-out;
+}
+
+.chip-btn:hover { background: var(--surface-2); color: var(--ink); }
+.chip-btn:active { transform: scale(0.96); }
+
+.chip-btn.is-active {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 
 .flag {
   width: 32px;

@@ -177,7 +177,7 @@
                                     <li>
                                         <a class="action" href="wallet.html">
                                             <span class="action-icon"><i class="bi-plus-lg" aria-hidden="true"></i></span>
-                                            Add money
+                                            Add
                                         </a>
                                     </li>
                                     <li>
@@ -204,17 +204,33 @@
                             <div>
                                 <button class="card3d" type="button" data-scene="card" aria-pressed="false"
                                         aria-label="Taltec card ending 2560, valid through 12/28. Flip card."
-                                        data-holder="Ismayil Ahmedov" data-last4="2560" data-expiry="12/28">
+                                        data-holder="Ismayil Ahmedov" data-last4="2560" data-expiry="12/28"
+                                        data-number="4921 7730 0184 2560" data-cvv="418"
+                                        data-skin="violet" data-details="false" data-frozen="false">
                                     <span class="card-face">
                                         <span class="card-face-top">Taltec <i class="bi-wifi" aria-hidden="true"></i></span>
-                                        <span class="card-face-number">•••• •••• •••• 2560</span>
+                                        <span class="card-face-number" data-card-number>•••• •••• •••• 2560</span>
                                         <span class="card-face-bottom">
                                             <span><span>Card holder</span>Ismayil Ahmedov</span>
                                             <span><span>Valid thru</span>12/28</span>
                                         </span>
                                     </span>
                                 </button>
-                                <p class="card-hint">Select the card to flip it.</p>
+
+                                <div class="card-tools">
+                                    <button class="btn btn-soft btn-sm" type="button" data-card-action="details" aria-pressed="false">
+                                        <i class="bi-eye" aria-hidden="true"></i><span>Show details</span>
+                                    </button>
+                                    <button class="btn btn-soft btn-sm" type="button" data-card-action="frozen" aria-pressed="false">
+                                        <i class="bi-snow" aria-hidden="true"></i><span>Freeze</span>
+                                    </button>
+                                    <span class="skins" role="group" aria-label="Card colour">
+                                        <button class="skin skin-violet" type="button" data-card-skin="violet" aria-pressed="true" aria-label="Violet"></button>
+                                        <button class="skin skin-midnight" type="button" data-card-skin="midnight" aria-pressed="false" aria-label="Midnight"></button>
+                                        <button class="skin skin-graphite" type="button" data-card-skin="graphite" aria-pressed="false" aria-label="Graphite"></button>
+                                    </span>
+                                </div>
+                                <p class="card-hint">Drag the card to spin it, or select it to flip.</p>
                             </div>
                         </div>
                     </section>
@@ -233,39 +249,79 @@
                                 <section class="panel" aria-labelledby="rates-title">
                                     <div class="panel-head">
                                         <h2 id="rates-title">Exchange rates</h2>
-                                        <span class="text-3 small-text">Against the euro</span>
+                                        <span class="text-3 small-text">Against the euro. Select one to chart it.</span>
                                     </div>
 
                                     <div class="rates">
-                                        <div class="globe" data-scene="globe" role="img" aria-label="Globe showing payment routes from Tallinn to New York, Singapore, London, Sydney and Frankfurt"></div>
+                                        <div>
+                                            <div class="globe" data-scene="globe" role="img" aria-label="Globe showing payment routes from Tallinn to New York, Singapore, London, Sydney and Frankfurt"></div>
+                                            <p class="globe-caption" data-globe-caption aria-live="polite">Routes from Tallinn</p>
+                                        </div>
 
                                         <ul class="list">
-                                            <li class="row-item is-interactive" data-geo="USD" tabindex="0">
-                                                <img class="flag" src="images/flag/united-states.png" alt="">
-                                                <span class="row-main"><span class="row-title">USD</span><span class="row-sub">US dollar</span></span>
-                                                <span class="rate-pair"><span><span>Sell</span><strong>1.0931</strong></span><span><span>Buy</span><strong>1.0821</strong></span></span>
+                                            <li>
+                                                <button class="row-item" type="button" data-geo="USD">
+                                                    <img class="flag" src="images/flag/united-states.png" alt="">
+                                                    <span class="row-main"><span class="row-title">USD</span><span class="row-sub">US dollar</span></span>
+                                                    <span class="rate-pair"><span><span>Sell</span><strong>1.0931</strong></span><span><span>Buy</span><strong>1.0821</strong></span></span>
+                                                </button>
                                             </li>
-                                            <li class="row-item is-interactive" data-geo="SGD" tabindex="0">
-                                                <img class="flag" src="images/flag/singapore.png" alt="">
-                                                <span class="row-main"><span class="row-title">SGD</span><span class="row-sub">Singapore dollar</span></span>
-                                                <span class="rate-pair"><span><span>Sell</span><strong>0.6901</strong></span><span><span>Buy</span><strong>0.6201</strong></span></span>
+                                            <li>
+                                                <button class="row-item" type="button" data-geo="SGD">
+                                                    <img class="flag" src="images/flag/singapore.png" alt="">
+                                                    <span class="row-main"><span class="row-title">SGD</span><span class="row-sub">Singapore dollar</span></span>
+                                                    <span class="rate-pair"><span><span>Sell</span><strong>0.6901</strong></span><span><span>Buy</span><strong>0.6201</strong></span></span>
+                                                </button>
                                             </li>
-                                            <li class="row-item is-interactive" data-geo="GBP" tabindex="0">
-                                                <img class="flag" src="images/flag/united-kingdom.png" alt="">
-                                                <span class="row-main"><span class="row-title">GBP</span><span class="row-sub">British pound</span></span>
-                                                <span class="rate-pair"><span><span>Sell</span><strong>1.1520</strong></span><span><span>Buy</span><strong>1.1412</strong></span></span>
+                                            <li>
+                                                <button class="row-item" type="button" data-geo="GBP">
+                                                    <img class="flag" src="images/flag/united-kingdom.png" alt="">
+                                                    <span class="row-main"><span class="row-title">GBP</span><span class="row-sub">British pound</span></span>
+                                                    <span class="rate-pair"><span><span>Sell</span><strong>1.1520</strong></span><span><span>Buy</span><strong>1.1412</strong></span></span>
+                                                </button>
                                             </li>
-                                            <li class="row-item is-interactive" data-geo="AUD" tabindex="0">
-                                                <img class="flag" src="images/flag/australia.png" alt="">
-                                                <span class="row-main"><span class="row-title">AUD</span><span class="row-sub">Australian dollar</span></span>
-                                                <span class="rate-pair"><span><span>Sell</span><strong>0.6110</strong></span><span><span>Buy</span><strong>0.5110</strong></span></span>
+                                            <li>
+                                                <button class="row-item" type="button" data-geo="AUD">
+                                                    <img class="flag" src="images/flag/australia.png" alt="">
+                                                    <span class="row-main"><span class="row-title">AUD</span><span class="row-sub">Australian dollar</span></span>
+                                                    <span class="rate-pair"><span><span>Sell</span><strong>0.6110</strong></span><span><span>Buy</span><strong>0.5110</strong></span></span>
+                                                </button>
                                             </li>
-                                            <li class="row-item is-interactive" data-geo="EUR" tabindex="0">
-                                                <img class="flag" src="images/flag/european-union.png" alt="">
-                                                <span class="row-main"><span class="row-title">EUR</span><span class="row-sub">Euro</span></span>
-                                                <span class="rate-pair"><span><span>Sell</span><strong>1.1020</strong></span><span><span>Buy</span><strong>1.1010</strong></span></span>
+                                            <li>
+                                                <button class="row-item" type="button" data-geo="EUR">
+                                                    <img class="flag" src="images/flag/european-union.png" alt="">
+                                                    <span class="row-main"><span class="row-title">EUR</span><span class="row-sub">Euro</span></span>
+                                                    <span class="rate-pair"><span><span>Sell</span><strong>1.1020</strong></span><span><span>Buy</span><strong>1.1010</strong></span></span>
+                                                </button>
                                             </li>
                                         </ul>
+                                    </div>
+                                </section>
+
+                                <section class="panel" aria-labelledby="market-title">
+                                    <div class="panel-head market-head">
+                                        <div>
+                                            <h2 id="market-title" data-market-name>EUR / USD</h2>
+                                            <p class="market-price">
+                                                <span class="num" data-market-price>1.0931</span>
+                                                <span class="chip chip-good" data-market-change>+0.00%</span>
+                                            </p>
+                                        </div>
+
+                                        <div class="nav seg-tabs" role="group" aria-label="Time range">
+                                            <button class="nav-link" type="button" data-market-range="1M" aria-pressed="false">1M</button>
+                                            <button class="nav-link active" type="button" data-market-range="3M" aria-pressed="true">3M</button>
+                                            <button class="nav-link" type="button" data-market-range="1Y" aria-pressed="false">1Y</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="chart chart-market" id="chart-market"></div>
+
+                                    <div class="pair-chips" role="group" aria-label="Currency">
+                                        <button class="chip-btn is-active" type="button" data-market-pair="USD" aria-pressed="true">USD</button>
+                                        <button class="chip-btn" type="button" data-market-pair="GBP" aria-pressed="false">GBP</button>
+                                        <button class="chip-btn" type="button" data-market-pair="SGD" aria-pressed="false">SGD</button>
+                                        <button class="chip-btn" type="button" data-market-pair="AUD" aria-pressed="false">AUD</button>
                                     </div>
                                 </section>
                             </div>

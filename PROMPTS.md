@@ -82,3 +82,11 @@ wait i will review the dashboard first then agents start
 ```
 
 **Change:** Paused after the dashboard: the other five pages keep the old template design until the dashboard is approved.
+
+## 9.
+
+```
+when going up and down from the currency list the globe animation looks cheap and it glitches, add better candle charts total balance hide and show gets a better and more cinematic transition. the 3d card gets a better flip and gets more features
+```
+
+**Change:** On the dashboard: the globe now glides between currencies on springs, redraws the active route and names it in a caption; added a candlestick market chart with currency and time-range controls; the balance hides and shows with a staggered blur-and-tip transition; the 3D card lifts and leans as it flips, can be dragged and thrown to spin, and gained show details, freeze and three colours.

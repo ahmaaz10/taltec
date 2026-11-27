@@ -17,6 +17,8 @@
       line: token('--line'),
       surface: token('--surface'),
       blue: token('--accent-solid'),
+      good: token('--good'),
+      bad: token('--bad'),
       violet: '#9163ff',
       neutral: token('--chart-3')
     };
@@ -144,6 +146,193 @@
     }
   };
 
+  /* ---- Market: candlestick chart for the euro against one currency ------ */
+
+  var PAIRS = {
+    USD: { name: 'EUR / USD', last: 1.0931 },
+    GBP: { name: 'EUR / GBP', last: 1.1520 },
+    SGD: { name: 'EUR / SGD', last: 0.6901 },
+    AUD: { name: 'EUR / AUD', last: 0.6110 }
+  };
+  var RANGES = {
+    '1M': { count: 22, stepDays: 1, swing: 0.0042 },
+    '3M': { count: 64, stepDays: 1, swing: 0.0046 },
+    '1Y': { count: 52, stepDays: 7, swing: 0.011 }
+  };
+  var market = { pair: 'USD', range: '3M' };
+  var candleCache = {};
+
+  // Small seeded generator: the demo prices are the same on every visit
+  function seeded(seed) {
+    return function () {
+      seed |= 0;
+      seed = seed + 0x6d2b79f5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function candles(pair, range) {
+    var key = pair + range;
+    if (candleCache[key]) return candleCache[key];
+
+    var spec = RANGES[range];
+    var random = seeded(pair.charCodeAt(0) * 131 + pair.charCodeAt(1) * 17 + range.charCodeAt(0) * 7 + spec.count);
+    var raw = [];
+    var price = 1;
+    var trend = (random() - 0.45) * spec.swing * 0.5;
+    for (var n = 0; n < spec.count; n++) {
+      if (random() < 0.12) trend = (random() - 0.5) * spec.swing * 0.6;
+      var open = price;
+      var close = open * (1 + (random() - 0.5) * 2 * spec.swing + trend);
+      var high = Math.max(open, close) * (1 + random() * spec.swing * 0.7);
+      var low = Math.min(open, close) * (1 - random() * spec.swing * 0.7);
+      raw.push([open, high, low, close]);
+      price = close;
+    }
+
+    // Scale the walk so it ends on the rate shown in the list, then date it
+    // backwards from today, skipping weekends on the daily ranges
+    var scale = PAIRS[pair].last / price;
+    var day = new Date(Date.UTC(2026, 10, 27));
+    var out = [];
+    for (var i = raw.length - 1; i >= 0; i--) {
+      out.unshift({
+        x: day.getTime(),
+        y: raw[i].map(function (v) { return Math.round(v * scale * 10000) / 10000; })
+      });
+      do {
+        day.setUTCDate(day.getUTCDate() - spec.stepDays);
+      } while (spec.stepDays === 1 && (day.getUTCDay() === 0 || day.getUTCDay() === 6));
+    }
+    candleCache[key] = out;
+    return out;
+  }
+
+  function fixed4(value) {
+    return value.toFixed(4);
+  }
+
+  definitions['chart-market'] = function (p) {
+    var data = candles(market.pair, market.range);
+    var last = data[data.length - 1].y[3];
+    return {
+      series: [{ name: PAIRS[market.pair].name, data: data }],
+      chart: { type: 'candlestick', height: 320, animations: { speed: 450 } },
+      plotOptions: {
+        candlestick: {
+          colors: { upward: p.good, downward: p.bad },
+          wick: { useFillColor: true }
+        }
+      },
+      stroke: { width: 1 },
+      xaxis: {
+        type: 'datetime',
+        axisBorder: { show: false },
+        axisTicks: { show: false },
+        labels: { datetimeUTC: true, datetimeFormatter: { month: "MMM 'yy", day: 'dd MMM' } },
+        crosshairs: { stroke: { color: p.ink3, dashArray: 3 } },
+        tooltip: { enabled: false }
+      },
+      yaxis: {
+        opposite: true,
+        tickAmount: 5,
+        labels: { formatter: function (v) { return v.toFixed(3); } },
+        tooltip: { enabled: false }
+      },
+      annotations: {
+        yaxis: [{
+          y: last,
+          borderColor: p.blue,
+          strokeDashArray: 3,
+          label: {
+            text: fixed4(last),
+            position: 'left',
+            textAnchor: 'start',
+            offsetX: 8,
+            borderColor: p.blue,
+            style: { background: p.blue, color: '#fff', fontSize: '12px', fontWeight: 600 }
+          }
+        }]
+      },
+      tooltip: {
+        custom: function (ctx) {
+          var w = ctx.w.globals;
+          var i = ctx.dataPointIndex;
+          var o = w.seriesCandleO[0][i], h = w.seriesCandleH[0][i];
+          var l = w.seriesCandleL[0][i], c = w.seriesCandleC[0][i];
+          var date = new Date(w.seriesX[0][i]).toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+          });
+          return '<div class="candle-tip"><strong>' + date + '</strong>' +
+            '<span>Open<b>' + fixed4(o) + '</b></span>' +
+            '<span>High<b>' + fixed4(h) + '</b></span>' +
+            '<span>Low<b>' + fixed4(l) + '</b></span>' +
+            '<span>Close<b class="' + (c >= o ? 'text-good' : 'text-bad') + '">' + fixed4(c) + '</b></span></div>';
+        }
+      },
+      legend: { show: false }
+    };
+  };
+
+  function each(selector, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), fn);
+  }
+
+  // Header figures and pressed states for the market panel
+  function syncMarket() {
+    var data = candles(market.pair, market.range);
+    var first = data[0].y[0];
+    var last = data[data.length - 1].y[3];
+    var change = (last - first) / first * 100;
+    var up = change >= 0;
+
+    each('[data-market-name]', function (el) { el.textContent = PAIRS[market.pair].name; });
+    each('[data-market-price]', function (el) { el.textContent = fixed4(last); });
+    each('[data-market-change]', function (el) {
+      el.textContent = (up ? '+' : '−') + Math.abs(change).toFixed(2) + '% in ' + market.range;
+      el.className = 'chip ' + (up ? 'chip-good' : 'chip-bad');
+    });
+    each('[data-market-pair]', function (el) {
+      var on = el.getAttribute('data-market-pair') === market.pair;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    each('[data-market-range]', function (el) {
+      var on = el.getAttribute('data-market-range') === market.range;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    each('[data-geo]', function (el) {
+      el.classList.toggle('is-active', el.getAttribute('data-geo') === market.pair);
+    });
+  }
+
+  function setMarket(pair, range) {
+    if (pair && !PAIRS[pair]) return;
+    market.pair = pair || market.pair;
+    market.range = range || market.range;
+    syncMarket();
+    live.forEach(function (item) {
+      if (item.id === 'chart-market') item.chart.updateOptions(build(item.id), true, true);
+    });
+  }
+
+  function bindMarket() {
+    if (!document.getElementById('chart-market')) return;
+    each('[data-market-pair]', function (el) {
+      el.addEventListener('click', function () { setMarket(el.getAttribute('data-market-pair')); });
+    });
+    each('[data-market-range]', function (el) {
+      el.addEventListener('click', function () { setMarket(null, el.getAttribute('data-market-range')); });
+    });
+    each('[data-geo]', function (el) {
+      el.addEventListener('click', function () { setMarket(el.getAttribute('data-geo')); });
+    });
+    syncMarket();
+  }
+
   // Shallow-plus-one merge: enough for the nested option groups used above
   function merge(a, b) {
     var out = {};
@@ -165,6 +354,7 @@
   }
 
   function init() {
+    bindMarket();
     Object.keys(definitions).forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;

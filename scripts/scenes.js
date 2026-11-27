@@ -110,14 +110,15 @@
     return stage;
   }
 
-  // Critically damped spring: reaches the target without overshoot and can be
-  // re-targeted at any moment because it always continues from the live value.
-  function Spring(value, stiffness) {
+  // Spring: can be re-targeted at any moment because it always continues from
+  // the live value and velocity. Damping 1 (the default) settles without
+  // overshoot; lower values add follow-through.
+  function Spring(value, stiffness, damping) {
     this.value = value;
     this.target = value;
     this.velocity = 0;
     this.k = stiffness;
-    this.c = 2 * Math.sqrt(stiffness);
+    this.c = 2 * Math.sqrt(stiffness) * (damping === undefined ? 1 : damping);
   }
   Spring.prototype.step = function (dt) {
     var a = (this.target - this.value) * this.k - this.velocity * this.c;
@@ -197,7 +198,13 @@
     if (hero) hero.classList.add('is-live');
   };
 
-  /* ---- Card: tilts toward the pointer, flips on click ------------------ */
+  /* ---- Card: tilt, drag to spin, flip, reveal, freeze, colours ---------- */
+
+  var CARD_SKINS = {
+    violet: { front: ['#3653ff', '#6a58ff', '#a558ff'], back: ['#2a2f6e', '#4a3a9c'], edge: 0xc9cdf5 },
+    midnight: { front: ['#0c0d18', '#1a1c36', '#3a3190'], back: ['#0a0b14', '#1c1d38'], edge: 0x6f76b8 },
+    graphite: { front: ['#2a2d38', '#454959', '#6c7189'], back: ['#22252e', '#3a3e4c'], edge: 0xd7dae6 }
+  };
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -209,17 +216,39 @@
     ctx.closePath();
   }
 
+  function paintFrost(ctx, W, H) {
+    ctx.fillStyle = 'rgba(214, 226, 246, 0.58)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    ctx.lineWidth = 3;
+    for (var n = -4; n < 14; n++) {
+      ctx.beginPath();
+      ctx.moveTo(n * 96, H);
+      ctx.lineTo(n * 96 + 300, 0);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    roundRect(ctx, W / 2 - 150, H / 2 - 44, 300, 88, 44);
+    ctx.fill();
+    ctx.fillStyle = '#1d2540';
+    ctx.font = '600 38px Onest, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Card frozen', W / 2, H / 2 + 14);
+    ctx.textAlign = 'left';
+  }
+
   function paintCardFront(ctx, W, H, data) {
+    var skin = CARD_SKINS[data.skin] || CARD_SKINS.violet;
     var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#3653ff');
-    g.addColorStop(0.5, '#6a58ff');
-    g.addColorStop(1, '#a558ff');
+    g.addColorStop(0, skin.front[0]);
+    g.addColorStop(0.5, skin.front[1]);
+    g.addColorStop(1, skin.front[2]);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    // Two large soft discs of light, like a printed foil pattern
+    // Soft light in one corner and three fine rings, like a printed foil pattern
     var glow = ctx.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, W * 0.6);
-    glow.addColorStop(0, 'rgba(255,255,255,0.28)');
+    glow.addColorStop(0, 'rgba(255,255,255,0.26)');
     glow.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
@@ -233,6 +262,7 @@
 
     ctx.fillStyle = '#fff';
     ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
     ctx.font = '700 58px Onest, system-ui, sans-serif';
     ctx.fillText('Taltec', 68, 118);
 
@@ -255,6 +285,7 @@
     ctx.fill();
     ctx.strokeStyle = 'rgba(40,48,120,0.35)';
     ctx.lineWidth = 2.5;
+    ctx.lineCap = 'butt';
     ctx.beginPath();
     ctx.moveTo(68, 252); ctx.lineTo(108, 252);
     ctx.moveTo(68, 278); ctx.lineTo(108, 278);
@@ -266,7 +297,8 @@
 
     ctx.fillStyle = '#fff';
     ctx.font = '500 50px Onest, system-ui, sans-serif';
-    ctx.fillText('••••   ••••   ••••   ' + data.last4, 68, 432);
+    var number = data.details ? data.number.replace(/ /g, '   ') : '••••   ••••   ••••   ' + data.last4;
+    ctx.fillText(number, 68, 432);
 
     ctx.font = '400 24px Onest, system-ui, sans-serif';
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
@@ -280,16 +312,19 @@
     ctx.textAlign = 'right';
     ctx.fillText(data.expiry, W - 68, 562);
     ctx.textAlign = 'left';
+
+    if (data.frozen) paintFrost(ctx, W, H);
   }
 
   function paintCardBack(ctx, W, H, data) {
+    var skin = CARD_SKINS[data.skin] || CARD_SKINS.violet;
     var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#2a2f6e');
-    g.addColorStop(1, '#4a3a9c');
+    g.addColorStop(0, skin.back[0]);
+    g.addColorStop(1, skin.back[1]);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = '#0a0b14';
+    ctx.fillStyle = '#05060c';
     ctx.fillRect(0, 78, W, 112);
 
     ctx.fillStyle = '#eef0fb';
@@ -301,7 +336,8 @@
     ctx.fillStyle = '#1b1e3a';
     ctx.font = '600 34px Onest, system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('•••', W - 150, 302);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(data.details ? data.cvv : '•••', W - 150, 300);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
@@ -311,15 +347,26 @@
     ctx.fillStyle = '#fff';
     ctx.font = '700 44px Onest, system-ui, sans-serif';
     ctx.fillText('Taltec', 68, 566);
+
+    if (data.frozen) paintFrost(ctx, W, H);
   }
 
   builders.card = function (THREE, host) {
     var stage = makeStage(THREE, host, { fov: 28 });
-    var data = {
-      holder: host.getAttribute('data-holder') || 'Card holder',
-      last4: host.getAttribute('data-last4') || '0000',
-      expiry: host.getAttribute('data-expiry') || '01/30'
-    };
+
+    function readData() {
+      return {
+        holder: host.getAttribute('data-holder') || 'Card holder',
+        last4: host.getAttribute('data-last4') || '0000',
+        expiry: host.getAttribute('data-expiry') || '01/30',
+        number: host.getAttribute('data-number') || '0000 0000 0000 0000',
+        cvv: host.getAttribute('data-cvv') || '000',
+        skin: host.getAttribute('data-skin') || 'violet',
+        details: host.getAttribute('data-details') === 'true',
+        frozen: host.getAttribute('data-frozen') === 'true'
+      };
+    }
+    var data = readData();
 
     var W = 3.37, H = 2.125, R = 0.17, D = 0.035;
     var shape = new THREE.Shape();
@@ -369,9 +416,10 @@
     }
 
     var card = new THREE.Group();
+    var bodyMat = new THREE.MeshStandardMaterial({ color: CARD_SKINS[data.skin].edge, roughness: 0.35, metalness: 0.4 });
     var body = new THREE.Mesh(
       new THREE.ExtrudeGeometry(shape, { depth: D, bevelEnabled: false, curveSegments: 12 }),
-      new THREE.MeshStandardMaterial({ color: 0xc9cdf5, roughness: 0.35, metalness: 0.4 })
+      bodyMat
     );
     body.position.z = -D / 2;
     var front = new THREE.Mesh(faceGeo, faceMaterial(frontTex));
@@ -379,7 +427,40 @@
     var back = new THREE.Mesh(faceGeo, faceMaterial(backTex));
     back.rotation.y = Math.PI;
     back.position.z = -D / 2 - 0.002;
-    card.add(body, front, back);
+
+    // Glare: a soft band of light that slides across the face as the card turns
+    var glareCanvas = document.createElement('canvas');
+    glareCanvas.width = 256;
+    glareCanvas.height = 256;
+    var gctx = glareCanvas.getContext('2d');
+    var band = gctx.createLinearGradient(0, 0, 256, 256);
+    band.addColorStop(0.3, 'rgba(255,255,255,0)');
+    band.addColorStop(0.47, 'rgba(190,205,255,0.55)');
+    band.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+    band.addColorStop(0.53, 'rgba(225,190,255,0.55)');
+    band.addColorStop(0.7, 'rgba(255,255,255,0)');
+    gctx.fillStyle = band;
+    gctx.fillRect(0, 0, 256, 256);
+    var glareTex = new THREE.CanvasTexture(glareCanvas);
+    glareTex.colorSpace = THREE.SRGBColorSpace;
+    function glareMesh(z, flipY) {
+      var mat = new THREE.MeshBasicMaterial({
+        map: glareTex.clone(),
+        transparent: true,
+        opacity: 0.3,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      mat.map.needsUpdate = true;
+      var mesh = new THREE.Mesh(faceGeo, mat);
+      mesh.position.z = z;
+      if (flipY) mesh.rotation.y = Math.PI;
+      return mesh;
+    }
+    var glareFront = glareMesh(D / 2 + 0.004, false);
+    var glareBack = glareMesh(-D / 2 - 0.004, true);
+
+    card.add(body, front, back, glareFront, glareBack);
     stage.scene.add(card);
 
     stage.scene.add(new THREE.AmbientLight(0xffffff, 2.1));
@@ -392,66 +473,148 @@
 
     stage.onResize = function (w, h) {
       var k = 2 * Math.tan((stage.camera.fov * Math.PI / 180) / 2);
-      var forHeight = (H * 1.5) / k;
-      var forWidth = (W * 1.22) / (k * (w / h));
+      var forHeight = (H * 1.62) / k;
+      var forWidth = (W * 1.26) / (k * (w / h));
       stage.camera.position.set(0, 0, Math.max(forHeight, forWidth));
     };
 
     var tiltX = new Spring(0, 140);
     var tiltY = new Spring(0, 140);
-    var flip = new Spring(0, 70);
+    var spin = new Spring(0, 48, 0.62);  // flips with a little follow-through
     var hovering = false;
-    var flipped = false;
+    var drag = null;
+    var suppressClick = false;
+    var lastLift = -1;
 
-    function setFlip() {
-      flipped = !flipped;
-      flip.target = flipped ? Math.PI : 0;
+    function settle(target) {
+      spin.target = target;
+      var flipped = Math.abs(Math.round(target / Math.PI)) % 2 === 1;
       host.setAttribute('aria-pressed', flipped ? 'true' : 'false');
       stage.invalidate();
     }
+
+    function turnRate() {
+      return Math.PI / (host.clientWidth * 0.62);
+    }
+
+    host.addEventListener('pointerdown', function (e) {
+      drag = { startX: e.clientX, x: e.clientX, moved: false, samples: [] };
+    });
 
     host.addEventListener('pointermove', function (e) {
       var rect = host.getBoundingClientRect();
       var px = (e.clientX - rect.left) / rect.width - 0.5;
       var py = (e.clientY - rect.top) / rect.height - 0.5;
-      hovering = true;
-      tiltY.target = px * 0.75;
-      tiltX.target = py * 0.5;
       sheen.position.set(px * 8, -py * 6, 4);
+
+      if (drag && !drag.moved && Math.abs(e.clientX - drag.startX) > 8) {
+        // Past the threshold this is a spin, not a tap: follow the pointer 1:1
+        drag.moved = true;
+        drag.x = e.clientX;
+        try { host.setPointerCapture(e.pointerId); } catch (err) {}
+        host.classList.add('is-dragging');
+      }
+
+      if (drag && drag.moved) {
+        spin.value += (e.clientX - drag.x) * turnRate();
+        spin.target = spin.value;
+        spin.velocity = 0;
+        drag.x = e.clientX;
+        drag.samples.push({ x: e.clientX, t: e.timeStamp });
+        if (drag.samples.length > 6) drag.samples.shift();
+        tiltY.target = 0;
+        tiltX.target = py * 0.3;
+      } else if (e.pointerType !== 'touch') {
+        hovering = true;
+        tiltY.target = px * 0.75;
+        tiltX.target = py * 0.5;
+      }
       stage.invalidate();
     });
 
-    function release() {
-      hovering = false;
-      tiltX.target = 0;
-      tiltY.target = 0;
-      stage.invalidate();
-    }
-    host.addEventListener('pointerleave', release);
-    host.addEventListener('pointercancel', release);
-    host.addEventListener('click', setFlip);
-    host.addEventListener('keydown', function (e) {
-      if (host.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        setFlip();
+    function endDrag(e) {
+      if (!drag) return;
+      if (drag.moved) {
+        // Hand the release velocity to the spring and land on the face the
+        // throw is heading for, not simply the nearest one
+        var s = drag.samples;
+        var velocity = 0;
+        if (s.length > 1 && e.timeStamp - s[s.length - 1].t < 90) {
+          var elapsed = (s[s.length - 1].t - s[0].t) / 1000;
+          if (elapsed > 0.01) velocity = (s[s.length - 1].x - s[0].x) * turnRate() / elapsed;
+        }
+        velocity = Math.max(-18, Math.min(18, velocity));
+        spin.velocity = velocity;
+        settle(Math.round((spin.value + velocity * 0.22) / Math.PI) * Math.PI);
+        suppressClick = true;
+        window.setTimeout(function () { suppressClick = false; }, 0);
+        host.classList.remove('is-dragging');
       }
+      drag = null;
+    }
+    host.addEventListener('pointerup', endDrag);
+    host.addEventListener('pointercancel', endDrag);
+
+    host.addEventListener('pointerleave', function () {
+      hovering = false;
+      if (!drag || !drag.moved) {
+        tiltX.target = 0;
+        tiltY.target = 0;
+      }
+      stage.invalidate();
+    });
+
+    host.addEventListener('click', function () {
+      if (suppressClick) return;
+      settle(Math.round(spin.target / Math.PI) * Math.PI + Math.PI);
+    });
+
+    // Details, freeze and colour are set as data attributes by scripts/app.js
+    host.addEventListener('taltec:card', function () {
+      data = readData();
+      bodyMat.color.set((CARD_SKINS[data.skin] || CARD_SKINS.violet).edge);
+      frontTex.paint();
+      backTex.paint();
+      // A short nudge so the change reads as something happening to the card
+      spin.velocity += 2.2;
+      stage.invalidate();
     });
 
     stage.update = function (dt, time) {
       tiltX.step(dt);
       tiltY.step(dt);
-      flip.step(dt);
+      spin.step(dt);
 
+      // 0 when a face is square to the viewer, 1 when the card is edge-on
+      var lift = Math.abs(Math.sin(spin.value));
       var floatY = 0, swayY = 0, swayX = 0;
-      if (!reduceMotion && !hovering) {
+      if (!reduceMotion && !hovering && !drag) {
         swayY = Math.sin(time * 0.9) * 0.11;
         swayX = Math.sin(time * 0.7 + 1.2) * 0.04;
         floatY = Math.sin(time * 1.1) * 0.035;
       }
-      card.rotation.set(tiltX.value + swayX + 0.06, tiltY.value + swayY + flip.value - 0.14, -0.035);
-      card.position.y = floatY;
 
-      if (reduceMotion) return !(tiltX.resting() && tiltY.resting() && flip.resting());
+      // Mid-flip the card comes toward the viewer and leans back, then settles
+      card.rotation.set(
+        tiltX.value + swayX + 0.06 - lift * 0.22,
+        tiltY.value + swayY + spin.value - 0.14,
+        -0.035 + lift * 0.07
+      );
+      card.position.set(0, floatY + lift * 0.1, lift * 0.75);
+
+      var glide = Math.sin(spin.value) * 0.9 + (tiltY.value + swayY) * 1.4;
+      glareFront.material.map.offset.set(glide, 0);
+      glareBack.material.map.offset.set(-glide, 0);
+      var glow = 0.14 + lift * 0.5 + (hovering ? 0.12 : 0);
+      glareFront.material.opacity = glow;
+      glareBack.material.opacity = glow;
+
+      if (Math.abs(lift - lastLift) > 0.01) {
+        lastLift = lift;
+        host.style.setProperty('--card-lift', lift.toFixed(2));
+      }
+
+      if (reduceMotion) return !(tiltX.resting() && tiltY.resting() && spin.resting());
       return true;
     };
 
@@ -477,11 +640,11 @@
   var LAND_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
   var HUB = { lat: 59.44, lon: 24.75 }; // Tallinn
   var CITIES = {
-    USD: { lat: 40.71, lon: -74.0 },   // New York
-    SGD: { lat: 1.35, lon: 103.82 },   // Singapore
-    GBP: { lat: 51.51, lon: -0.13 },   // London
-    AUD: { lat: -33.87, lon: 151.21 }, // Sydney
-    EUR: { lat: 50.11, lon: 8.68 }     // Frankfurt
+    USD: { name: 'New York', lat: 40.71, lon: -74.0 },
+    SGD: { name: 'Singapore', lat: 1.35, lon: 103.82 },
+    GBP: { name: 'London', lat: 51.51, lon: -0.13 },
+    AUD: { name: 'Sydney', lat: -33.87, lon: 151.21 },
+    EUR: { name: 'Frankfurt', lat: 50.11, lon: 8.68 }
   };
 
   // Decode the TopoJSON land outline and rasterise it to a 720x360 mask
@@ -541,6 +704,7 @@
   builders.globe = function (THREE, host) {
     var stage = makeStage(THREE, host, { fov: 30 });
     var RADIUS = 1;
+    var SEGMENTS = 64;
 
     function toVector(lat, lon, r) {
       var phi = (90 - lat) * Math.PI / 180;
@@ -557,8 +721,10 @@
 
     // Invisible sphere that only writes depth, so dots and routes on the far
     // side are hidden. The shaded sphere itself is drawn in CSS (.globe::before).
-    var baseMat = new THREE.MeshBasicMaterial({ colorWrite: false });
-    globe.add(new THREE.Mesh(new THREE.SphereGeometry(RADIUS * 0.985, 48, 32), baseMat));
+    globe.add(new THREE.Mesh(
+      new THREE.SphereGeometry(RADIUS * 0.985, 48, 32),
+      new THREE.MeshBasicMaterial({ colorWrite: false })
+    ));
 
     // Dots on an even grid; `test` decides which positions are kept
     function dotPositions(step, test) {
@@ -592,7 +758,6 @@
 
     // Routes and city markers
     var accent = new THREE.Color(0x6c84ff);
-    var lineMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.6 });
     var markerMat = new THREE.MeshBasicMaterial({ color: accent });
     var pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     var markerGeo = new THREE.SphereGeometry(0.022, 12, 12);
@@ -608,13 +773,15 @@
       var end = toVector(city.lat, city.lon, RADIUS);
       var angle = hubVector.angleTo(end);
       var points = [];
-      for (var n = 0; n <= 48; n++) {
-        var k = n / 48;
+      for (var n = 0; n <= SEGMENTS; n++) {
+        var k = n / SEGMENTS;
         var p = hubVector.clone().lerp(end, k).normalize();
         p.multiplyScalar(RADIUS * (1.005 + Math.sin(Math.PI * k) * angle * 0.16));
         points.push(p);
       }
-      globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), lineMat));
+      var lineMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.55 });
+      var geometry = new THREE.BufferGeometry().setFromPoints(points);
+      globe.add(new THREE.Line(geometry, lineMat));
 
       var marker = new THREE.Mesh(markerGeo, markerMat);
       marker.position.copy(end);
@@ -624,7 +791,11 @@
       pulse.scale.setScalar(0.7);
       globe.add(pulse);
 
-      routes.push({ code: code, city: city, end: end, points: points, pulse: pulse, marker: marker, offset: index * 0.21 });
+      routes.push({
+        code: code, city: city, points: points, geometry: geometry, lineMat: lineMat,
+        marker: marker, pulse: pulse, offset: index * 0.21,
+        drawn: 1, glow: 0.55, size: 1
+      });
     });
 
     stage.onResize = function (w, h) {
@@ -635,9 +806,9 @@
     stage.onTheme = function () {
       dotMat.color.set(token('--globe-dot') || '#5d6480');
       accent.set(token('--accent') || '#6c84ff');
-      lineMat.color.copy(accent);
       markerMat.color.copy(accent);
       pulseMat.color.set(token('--ink') || '#ffffff');
+      routes.forEach(function (route) { route.lineMat.color.copy(accent); });
     };
 
     // Rotation that turns a point on the globe to face the camera
@@ -646,13 +817,6 @@
       return { y: -Math.atan2(v.x, v.z), x: lat * Math.PI / 180 * 0.55 };
     }
 
-    var home = facing(38, 18);
-    var rotY = home.y, rotX = home.x;
-    var velY = 0, velX = 0;
-    var focus = null;      // { x, y } while a currency row is highlighted
-    var dragging = false;
-    var samples = [];
-
     function nearestAngle(from, to) {
       var d = (to - from) % (Math.PI * 2);
       if (d > Math.PI) d -= Math.PI * 2;
@@ -660,10 +824,57 @@
       return from + d;
     }
 
+    // One pair of springs drives every rotation: idle drift, focusing on a
+    // city, and the throw after a drag. Moving from one currency to the next
+    // only changes the target, so the globe glides on with its current speed.
+    var home = facing(38, 18);
+    var spinY = new Spring(home.y, 14);
+    var spinX = new Spring(home.x, 14);
+    var active = null;
+    var dragging = false;
+    var samples = [];
+    var clearTimer = 0;
+
+    var caption = document.querySelector('[data-globe-caption]');
+    var captionIdle = caption ? caption.textContent : '';
+    function setCaption(text) {
+      if (!caption || caption.textContent === text) return;
+      caption.classList.add('is-swapping');
+      window.setTimeout(function () {
+        caption.textContent = text;
+        caption.classList.remove('is-swapping');
+      }, 140);
+    }
+
+    function setActive(code) {
+      if (active === code) return;
+      active = code;
+      routes.forEach(function (route) {
+        if (route.code === code) route.drawn = 0; // redraw the route from Tallinn
+      });
+      if (code) {
+        var target = facing(
+          (CITIES[code].lat + HUB.lat) / 2 * 0.9,
+          CITIES[code].lon
+        );
+        // Turn the short way round, and keep Tallinn in view for nearby cities
+        var cityY = nearestAngle(spinY.value, facing(CITIES[code].lat, CITIES[code].lon).y);
+        var hubY = nearestAngle(cityY, facing(HUB.lat, HUB.lon).y);
+        spinY.target = Math.abs(hubY - cityY) < 1.2 ? (cityY + hubY) / 2 : cityY + (hubY - cityY) * 0.22;
+        spinX.target = target.x;
+        setCaption('Tallinn to ' + CITIES[code].name);
+      } else {
+        spinX.target = home.x;
+        setCaption(captionIdle);
+      }
+      stage.invalidate();
+    }
+
     host.addEventListener('pointerdown', function (e) {
       dragging = true;
-      focus = null;
-      velX = velY = 0;
+      window.clearTimeout(clearTimer);
+      setActive(null);
+      spinY.velocity = spinX.velocity = 0;
       samples = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
       host.classList.add('is-dragging');
       try { host.setPointerCapture(e.pointerId); } catch (err) {}
@@ -674,10 +885,13 @@
       if (!dragging) return;
       var prev = samples[samples.length - 1];
       var scale = 3.2 / host.clientWidth;
-      rotY += (e.clientX - prev.x) * scale;
-      rotX = Math.max(-0.9, Math.min(0.9, rotX + (e.clientY - prev.y) * scale));
+      spinY.value += (e.clientX - prev.x) * scale;
+      spinX.value = Math.max(-0.9, Math.min(0.9, spinX.value + (e.clientY - prev.y) * scale));
+      spinY.target = spinY.value;
+      spinX.target = spinX.value;
+      spinY.velocity = spinX.velocity = 0;
       samples.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
-      if (samples.length > 5) samples.shift();
+      if (samples.length > 6) samples.shift();
       stage.invalidate();
     });
 
@@ -685,77 +899,78 @@
       if (!dragging) return;
       dragging = false;
       host.classList.remove('is-dragging');
-      // Hand the pointer's velocity to the globe so the spin continues
+      // Carry the pointer's velocity into the spring and let it coast to where
+      // the throw was heading
       var first = samples[0], lastSample = samples[samples.length - 1];
       var elapsed = (lastSample.t - first.t) / 1000;
-      if (elapsed > 0.01 && e.timeStamp - lastSample.t < 80) {
+      if (elapsed > 0.01 && e.timeStamp - lastSample.t < 90) {
         var scale = 3.2 / host.clientWidth;
-        velY = (lastSample.x - first.x) * scale / elapsed;
-        velX = (lastSample.y - first.y) * scale / elapsed;
+        var vy = Math.max(-9, Math.min(9, (lastSample.x - first.x) * scale / elapsed));
+        spinY.velocity = vy;
+        spinY.target = spinY.value + vy * 0.45;
       }
+      spinX.target = home.x;
       stage.invalidate();
     }
     host.addEventListener('pointerup', endDrag);
     host.addEventListener('pointercancel', endDrag);
 
-    // Highlighting a currency row turns the globe to that city
+    // Highlighting a currency row turns the globe to that city. The highlight
+    // is only dropped after the pointer has left the whole list, so crossing
+    // from one row to the next never sends the globe back and forth.
     var rows = document.querySelectorAll('[data-geo]');
     Array.prototype.forEach.call(rows, function (row) {
-      var city = CITIES[row.getAttribute('data-geo')];
-      if (!city) return;
+      var code = row.getAttribute('data-geo');
+      if (!CITIES[code]) return;
       function on() {
-        var target = facing(city.lat, city.lon);
-        focus = { x: target.x, y: nearestAngle(rotY, target.y) };
-        velX = velY = 0;
-        row.classList.add('is-focus');
-        setActive(row.getAttribute('data-geo'));
-        stage.invalidate();
+        window.clearTimeout(clearTimer);
+        if (!dragging) setActive(code);
       }
       function off() {
-        focus = null;
-        row.classList.remove('is-focus');
-        setActive(null);
-        stage.invalidate();
+        window.clearTimeout(clearTimer);
+        clearTimer = window.setTimeout(function () { setActive(null); }, 420);
       }
-      row.addEventListener('mouseenter', on);
-      row.addEventListener('mouseleave', off);
-      row.addEventListener('focusin', on);
-      row.addEventListener('focusout', off);
+      row.addEventListener('pointerenter', on);
+      row.addEventListener('pointerleave', off);
+      row.addEventListener('focus', on);
+      row.addEventListener('blur', off);
     });
 
-    function setActive(code) {
-      routes.forEach(function (route) {
-        route.marker.scale.setScalar(route.code === code ? 2 : 1);
-      });
-    }
-
     stage.update = function (dt, time) {
-      var moving = true;
-      if (dragging) {
-        // rotation already follows the pointer 1:1
-      } else if (focus) {
-        var ease = 1 - Math.exp(-dt * 7);
-        rotY += (focus.y - rotY) * ease;
-        rotX += (focus.x - rotX) * ease;
-      } else {
-        var decay = Math.exp(-dt * 2.4);
-        velY *= decay;
-        velX *= decay;
-        rotY += velY * dt + (reduceMotion ? 0 : 0.09 * dt);
-        rotX = Math.max(-0.9, Math.min(0.9, rotX + velX * dt));
-        rotX += (home.x - rotX) * (1 - Math.exp(-dt * 0.8));
-        if (reduceMotion) moving = Math.abs(velY) > 0.002 || Math.abs(velX) > 0.002;
+      if (!dragging) {
+        if (!active && !reduceMotion) spinY.target += 0.085 * dt;
+        spinY.step(dt);
+        spinX.step(dt);
       }
-      globe.rotation.set(rotX, rotY, 0);
+      globe.rotation.set(spinX.value, spinY.value, 0);
 
+      var blend = 1 - Math.exp(-dt * 9);
+      var changing = false;
       routes.forEach(function (route) {
-        var k = reduceMotion ? 1 : (time * 0.22 + route.offset) % 1;
-        var at = k * (route.points.length - 1);
+        var isActive = route.code === active;
+        var glow = active ? (isActive ? 1 : 0.12) : 0.55;
+        var size = isActive ? 2.1 : 1;
+        route.glow += (glow - route.glow) * blend;
+        route.size += (size - route.size) * blend;
+        route.drawn = Math.min(1, route.drawn + dt * 1.9);
+        if (Math.abs(glow - route.glow) > 0.01 || route.drawn < 1) changing = true;
+
+        route.lineMat.opacity = route.glow;
+        route.marker.scale.setScalar(route.size);
+        // Ease-out so the line shoots off and slows as it arrives
+        var eased = 1 - Math.pow(1 - route.drawn, 3);
+        route.geometry.setDrawRange(0, Math.max(2, Math.round(eased * SEGMENTS) + 1));
+
+        var k = reduceMotion ? 1 : (time * (isActive ? 0.5 : 0.2) + route.offset) % 1;
+        var at = Math.min(k, eased) * SEGMENTS;
         var lo = Math.floor(at);
-        var hi = Math.min(route.points.length - 1, lo + 1);
+        var hi = Math.min(SEGMENTS, lo + 1);
         route.pulse.position.copy(route.points[lo]).lerp(route.points[hi], at - lo);
+        route.pulse.visible = !active || isActive;
       });
-      return moving;
+
+      if (reduceMotion) return dragging || changing || !(spinY.resting() && spinX.resting());
+      return true;
     };
 
     stage.onTheme();
