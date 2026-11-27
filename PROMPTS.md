@@ -130,3 +130,13 @@ now improve the taltec logo and we are done
 ```
 
 **Change:** Redrew the Taltec logo as a hooked "t" on a gradient tile with a light sheen, saved it as `images/taltec-mark.svg`, and used that one file for the sidebar and top bar logo on all six pages, as the browser tab icon, and drawn beside the wordmark on the 3D card.
+
+## 15.
+
+```
+(pasted the full text of the course assignment "Web page with AI": objective, instructions, submission requirements and grading, ending with the words "second assigment")
+
+ does this satisfy the assigment
+```
+
+**Change:** No code changes; compared the project with the assignment and listed what is still missing (real social links, a public URL, the Word report and the zip file).
