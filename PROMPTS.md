@@ -114,3 +114,11 @@ send money profile hover or new hover is bugged other than that u can start othe
 ```
 
 **Change:** Fixed the clipped hover ring on the send money contacts and the "New" button; five agents rebuilt `wallet.html`, `transaction-detail.html`, `profile.html`, `settings.html` and `help-center.html` in the Taltec design (with a working FAQ search and in-page form confirmation); deleted the old stylesheet, `scripts/custom.js` and the unused images; raised two text contrast values after a design check.
+
+## 13.
+
+```
+Keep placeholders
+```
+
+**Change:** No code changes; the footer social links stay as placeholders until the real URLs are provided.
