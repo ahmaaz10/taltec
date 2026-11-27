@@ -58,3 +58,27 @@ okay first run a quick planning session. we will improve the design with the ski
 ```
 
 **Change:** No code changes; ran a planning session with questions about theme, accent colour, navigation and 3D scope for the redesign.
+
+## 6.
+
+```
+go with taltec a fintech company
+```
+
+**Change:** Started the Taltec redesign: added the design system (`css/taltec.css`), theme, page, chart and Three.js scripts (`scripts/theme.js`, `app.js`, `charts.js`, `scenes.js`), and rebuilt `index.html` with dark and light themes, a sidebar, a phone tab bar, the 3D card, the currency globe and the animated header backdrop.
+
+## 7.
+
+```
+use design skills impecabble apple design and etc
+```
+
+**Change:** Loaded the frontend-design, impeccable and apple-design skills and applied their guidance to the dashboard (typography, spacing, press feedback, spring motion, translucent top bar, reduced-motion and contrast fallbacks).
+
+## 8.
+
+```
+wait i will review the dashboard first then agents start
+```
+
+**Change:** Paused after the dashboard: the other five pages keep the old template design until the dashboard is approved.
