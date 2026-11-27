@@ -98,3 +98,11 @@ when going up and down from the currency list the globe animation looks cheap an
 ```
 
 **Change:** Added version tags to the Taltec stylesheet and script links in `index.html` so the browser cannot keep showing an older copy, reset the native look of the colour buttons, and faded the backdrop light out toward both sides.
+
+## 11.
+
+```
+Yes, fixed
+```
+
+**Change:** No code changes; confirmed the card colour buttons now show correctly.
