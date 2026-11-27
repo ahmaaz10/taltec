@@ -1,0 +1,28 @@
+# Prompts
+
+A word-for-word log of every prompt given to the AI while adapting the Tooplate "Mini Finance" template, each followed by a one-line summary of what was changed.
+
+## 1.
+
+```
+This project is a university assignment: I'm adapting the Tooplate "Mini Finance" template using only AI, with no manual code edits. I will give you design instructions one by one. Follow these rules for every change, for the whole session:
+
+1. Plain HTML, CSS and JavaScript only. Keep using the included Bootstrap and jQuery. No React, Vue, npm packages or build steps. Extra libraries (fonts, Three.js etc.) load from a CDN.
+2. The site must work by double-clicking index.html (opened from disk, no server). If you use ES modules, load them from a CDN with an import map and keep the code working from disk. Warn me if something would only work on a server.
+3. Folder structure: all JS in /scripts, CSS in /css, images and media in /images, fonts in /fonts. Page file names must describe their content.
+4. When you add, rename or remove a page, update every link and nav menu on every page. Never leave broken links, missing images or references to deleted files. Delete template files that are no longer used.
+5. Every page must be responsive (mobile, tablet, desktop). Check that the sidebar, menus, charts and animations work on small screens.
+6. Keep fonts, colors and spacing consistent across all pages.
+7. The footer or sidebar on every page must link to my social profiles (I'll give you the URLs; use placeholders until then and remind me).
+8. I am not allowed to edit code manually, so always make complete, working changes yourself.
+9. Keep a file called PROMPTS.md in the project root. After each of my messages, append my prompt word for word as a numbered item, followed by one line summarizing what you changed. Include this first prompt as number 1.
+10. After each change, make a git commit with a short message describing it.
+
+First task, cleanup only, don't change the design yet:
+- Rename the js folder to scripts and update every reference.
+- Rename transation-detail.html to transaction-detail.html and setting.html to settings.html, and update every link.
+- Delete js/.DS_Store and "ABOUT THIS TEMPLATE.txt".
+- Check every page for broken links and missing files, and report what you found and fixed.
+```
+
+**Change:** Renamed `js/` to `scripts/`, `transation-detail.html` to `transaction-detail.html` and `setting.html` to `settings.html`, updated every script tag and link on all six pages, deleted `js/.DS_Store` and `ABOUT THIS TEMPLATE.txt`, verified that every local link, image, stylesheet, script and font reference resolves, and initialised the git repository.
