@@ -148,3 +148,11 @@ okay what page we can add
 ```
 
 **Change:** No code changes; proposed four pages that could be added (sign-in, currency exchange, cards, spending insights) with a recommendation.
+
+## 17.
+
+```
+lets add the currency exchange page with outstanding design first lets plan the design give me ideas
+```
+
+**Change:** No code changes; proposed three design directions for the new exchange page, its sections and signature interactions.
