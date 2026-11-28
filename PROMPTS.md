@@ -256,3 +256,11 @@ github or vercel
 ```
 
 **Change:** No code changes; compared GitHub Pages and Vercel for hosting the site and recommended GitHub Pages.
+
+## 24.
+
+```
+okay publish it. make no mistakes.
+```
+
+**Change:** Added `README.md`, published the project as the public GitHub repository `ahmaaz10/taltec` and turned on GitHub Pages, so the site is live at https://ahmaaz10.github.io/taltec/.
