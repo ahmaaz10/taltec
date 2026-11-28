@@ -306,3 +306,11 @@ should i send it
 ```
 
 **Change:** No site changes; ran a final check of the live site, the report and the zip, and rebuilt the report and the zip so their prompt lists stay complete.
+
+## 30.
+
+```
+check th word file again
+```
+
+**Change:** No site changes; re-checked the Word report (content, structure, all 30 prompts, the reflection), put its text-formatting tags in the order Word's file format specifies, and rebuilt the report and the zip.
