@@ -140,3 +140,11 @@ now improve the taltec logo and we are done
 ```
 
 **Change:** No code changes; compared the project with the assignment and listed what is still missing (real social links, a public URL, the Word report and the zip file).
+
+## 16.
+
+```
+okay what page we can add
+```
+
+**Change:** No code changes; proposed four pages that could be added (sign-in, currency exchange, cards, spending insights) with a recommendation.
