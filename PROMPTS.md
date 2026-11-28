@@ -272,3 +272,13 @@ Yes, prepare both
 ```
 
 **Change:** No site changes; wrote the Word report (`submission/ismayil_ahmadov.docx`) and built the project zip (`submission/taltec.zip`). The `submission` folder is kept out of the repository and the zip.
+
+## 26.
+
+```
+I don’t find working with ai challanengin I Have built customer and production code with ai working 20 hours a day on my source code. I spent 6 days 20 hours a day to vibecode Kotlin native android tv app for the company I work for. From ui/ux design to every little technical detail and optimisation. It is insanely interesting to use ai to make your imagenation come to life in matter of hours even minutes. At night before I went to sleep I got the idea to build myself a study buddy where he would study with me for the exams as more as study his home would grow. And I would get more achievements In the site I build. In matter of 2 hours I got a full working pixel art sprite the music control radio control and task management website live on vercel all just made for me by me for my liking. What a time to be alive.
+
+ my reflection
+```
+
+**Change:** No site changes; put this reflection into the Word report with spelling and punctuation corrected, and rebuilt the report and the zip.
