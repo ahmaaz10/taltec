@@ -290,3 +290,11 @@ what are the other questions
 ```
 
 **Change:** No site changes; listed the reflection questions from the assignment that the report does not answer yet, and rebuilt the report and the zip so their prompt lists stay complete.
+
+## 28.
+
+```
+this assigment was nice i learned that even simple templates with my imagination and using ai as a tool i can make beatiful interactive stuff
+```
+
+**Change:** No site changes; added this as the closing paragraph of the reflection in the Word report (spelling and punctuation corrected) and rebuilt the report and the zip.
