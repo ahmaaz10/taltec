@@ -223,3 +223,11 @@ okay next steps?
 ```
 
 **Change:** Replaced the summary of prompt 15 with its full pasted text; no code changes. Listed the remaining steps before submission.
+
+## 20.
+
+```
+what about the name change and stuff are we done with those tasks also?
+```
+
+**Change:** No code changes; checked every file for leftover old names and confirmed which renaming tasks are finished.
