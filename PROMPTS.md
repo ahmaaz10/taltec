@@ -264,3 +264,11 @@ okay publish it. make no mistakes.
 ```
 
 **Change:** Added `README.md`, published the project as the public GitHub repository `ahmaaz10/taltec` and turned on GitHub Pages, so the site is live at https://ahmaaz10.github.io/taltec/.
+
+## 25.
+
+```
+Yes, prepare both
+```
+
+**Change:** No site changes; wrote the Word report (`submission/ismayil_ahmadov.docx`) and built the project zip (`submission/taltec.zip`). The `submission` folder is kept out of the repository and the zip.
