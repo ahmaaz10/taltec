@@ -231,3 +231,12 @@ what about the name change and stuff are we done with those tasks also?
 ```
 
 **Change:** No code changes; checked every file for leftover old names and confirmed which renaming tasks are finished.
+
+## 21.
+
+```
+https://www.linkedin.com/in/ismayil-ahmadov-2172562a7/ my linkedin
+https://github.com/ahmaaz10 github .
+```
+
+**Change:** Replaced the placeholder social links in the footer of all seven pages with the real GitHub and LinkedIn profiles (opening in a new tab) and removed the Instagram placeholder.
