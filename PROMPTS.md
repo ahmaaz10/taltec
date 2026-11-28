@@ -240,3 +240,11 @@ https://github.com/ahmaaz10 github .
 ```
 
 **Change:** Replaced the placeholder social links in the footer of all seven pages with the real GitHub and LinkedIn profiles (opening in a new tab) and removed the Instagram placeholder.
+
+## 22.
+
+```
+Change to Ahmadov
+```
+
+**Change:** Changed the surname from "Ahmedov" to "Ahmadov" everywhere it appears on the seven pages (account menu, card, profile, settings, footer and page details).
