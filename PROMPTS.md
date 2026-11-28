@@ -282,3 +282,11 @@ I don’t find working with ai challanengin I Have built customer and production
 ```
 
 **Change:** No site changes; put this reflection into the Word report with spelling and punctuation corrected, and rebuilt the report and the zip.
+
+## 27.
+
+```
+what are the other questions
+```
+
+**Change:** No site changes; listed the reflection questions from the assignment that the report does not answer yet, and rebuilt the report and the zip so their prompt lists stay complete.
