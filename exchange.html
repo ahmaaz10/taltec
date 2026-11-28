@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description" content="Convert between euros, dollars, pounds and more at today's rate, and follow each currency pair on a live globe and price chart.">
+        <meta name="author" content="Ismayil Ahmedov">
+        <meta name="theme-color" content="#000000">
+
+        <link rel="icon" type="image/svg+xml" href="images/taltec-mark.svg">
+
+        <title>Exchange · Taltec</title>
+
+        <script src="scripts/theme.js?v=8"></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="css/apexcharts.css" rel="stylesheet">
+        <link href="css/taltec.css?v=8" rel="stylesheet">
+
+        <!-- Three.js comes from a CDN; scripts/scenes.js imports it on demand -->
+        <script type="importmap">
+            { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+        </script>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <div class="app">
+            <aside class="sidebar">
+                <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                    <img class="brand-mark" src="images/taltec-mark.svg" width="32" height="32" alt="">
+                    <span class="brand-name">Taltec</span>
+                </a>
+
+                <nav class="side-nav" aria-label="Main">
+                    <a class="side-link" href="index.html" title="Overview">
+                        <i class="bi-grid-1x2-fill" aria-hidden="true"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a class="side-link" href="wallet.html" title="Wallet">
+                        <i class="bi-wallet2" aria-hidden="true"></i>
+                        <span>Wallet</span>
+                    </a>
+                    <a class="side-link is-active" href="exchange.html" aria-current="page" title="Exchange">
+                        <i class="bi-arrow-left-right" aria-hidden="true"></i>
+                        <span>Exchange</span>
+                    </a>
+                    <a class="side-link" href="profile.html" title="Profile">
+                        <i class="bi-person" aria-hidden="true"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a class="side-link" href="settings.html" title="Settings">
+                        <i class="bi-gear" aria-hidden="true"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a class="side-link" href="help-center.html" title="Help center">
+                        <i class="bi-question-circle" aria-hidden="true"></i>
+                        <span>Help center</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-foot">
+                    <a class="side-link" href="#" title="Log out">
+                        <i class="bi-box-arrow-left" aria-hidden="true"></i>
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </aside>
+
+            <div class="app-main">
+                <header class="topbar">
+                    <a class="brand" href="index.html" aria-label="Taltec, go to overview">
+                        <img class="brand-mark" src="images/taltec-mark.svg" width="32" height="32" alt="">
+                        <span class="brand-name">Taltec</span>
+                    </a>
+
+                    <form class="search" action="help-center.html" method="get" role="search">
+                        <i class="bi-search" aria-hidden="true"></i>
+                        <input name="q" type="search" placeholder="Search transactions and help" aria-label="Search transactions and help">
+                    </form>
+
+                    <div class="topbar-actions">
+                        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+                            <i class="bi-sun" aria-hidden="true"></i>
+                            <i class="bi-moon-stars" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 new">
+                                <i class="bi-bell" aria-hidden="true"></i>
+                                <span class="dot"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end notifications-menu">
+                                <li class="menu-title">Notifications</li>
+                                <li>
+                                    <a class="dropdown-item notice" href="transaction-detail.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-arrow-down-left text-good" aria-hidden="true"></i></span>
+                                        <span class="notice-body">You received $280 from Store<span>1 hour ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="wallet.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-file-earmark-text" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your October statement is ready<span>10 days ago</span></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item notice" href="profile.html">
+                                        <span class="avatar avatar-sm avatar-icon"><i class="bi-shield-check" aria-hidden="true"></i></span>
+                                        <span class="notice-body">Your identity is verified<span>12 days ago</span></span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="avatar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                                <span class="avatar" aria-hidden="true">IA</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li class="menu-user">
+                                    <span class="avatar" aria-hidden="true">IA</span>
+                                    <span>
+                                        <strong class="d-block">Ismayil Ahmedov</strong>
+                                        <span class="text-3 small-text">ismayil@taltec.example</span>
+                                    </span>
+                                </li>
+                                <li><a class="dropdown-item" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a></li>
+                                <li><a class="dropdown-item" href="help-center.html"><i class="bi-question-circle" aria-hidden="true"></i>Help center</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi-box-arrow-left" aria-hidden="true"></i>Log out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="content" id="main">
+                    <section class="page-hero" aria-labelledby="page-title">
+                        <div class="aurora" data-scene="aurora" aria-hidden="true"></div>
+
+                        <div class="wrap hero-split exchange-hero">
+                            <div>
+                                <h1 id="page-title">Exchange</h1>
+                                <p class="lede">Move money between your currencies at today's rate, with no fee.</p>
+
+                                <form class="converter" data-converter novalidate>
+                                    <div class="converter-fields">
+                                        <div class="money-field" data-side="from">
+                                            <div class="money-label">
+                                                <label for="amount-from">You send</label>
+                                                <span data-balance-hint>Balance €12,400.00</span>
+                                            </div>
+                                            <div class="money-row">
+                                                <input class="money-input" id="amount-from" data-amount="from" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="1,000.00">
+                                                <div class="dropdown">
+                                                    <button class="currency-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-currency-btn aria-label="Currency you send: Euro">
+                                                        <img class="flag" data-currency-flag src="images/flag/european-union.png" alt="">
+                                                        <span data-currency-code>EUR</span>
+                                                        <i class="bi-chevron-down" aria-hidden="true"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end currency-menu">
+                                                        <li><button class="dropdown-item" type="button" data-currency="EUR"><img class="flag" src="images/flag/european-union.png" alt=""><strong>EUR</strong><span class="text-3">Euro</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="USD"><img class="flag" src="images/flag/united-states.png" alt=""><strong>USD</strong><span class="text-3">US dollar</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="GBP"><img class="flag" src="images/flag/united-kingdom.png" alt=""><strong>GBP</strong><span class="text-3">British pound</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="SGD"><img class="flag" src="images/flag/singapore.png" alt=""><strong>SGD</strong><span class="text-3">Singapore dollar</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="AUD"><img class="flag" src="images/flag/australia.png" alt=""><strong>AUD</strong><span class="text-3">Australian dollar</span></button></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button class="swap-btn" type="button" data-swap aria-label="Swap currencies">
+                                            <i class="bi-arrow-down-up" aria-hidden="true"></i>
+                                        </button>
+
+                                        <div class="money-field" data-side="to">
+                                            <div class="money-label">
+                                                <label for="amount-to">They get</label>
+                                                <span data-balance-hint>Balance $5,500.00</span>
+                                            </div>
+                                            <div class="money-row">
+                                                <input class="money-input" id="amount-to" data-amount="to" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="1,085.00">
+                                                <div class="dropdown">
+                                                    <button class="currency-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-currency-btn aria-label="Currency they get: US dollar">
+                                                        <img class="flag" data-currency-flag src="images/flag/united-states.png" alt="">
+                                                        <span data-currency-code>USD</span>
+                                                        <i class="bi-chevron-down" aria-hidden="true"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end currency-menu">
+                                                        <li><button class="dropdown-item" type="button" data-currency="EUR"><img class="flag" src="images/flag/european-union.png" alt=""><strong>EUR</strong><span class="text-3">Euro</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="USD"><img class="flag" src="images/flag/united-states.png" alt=""><strong>USD</strong><span class="text-3">US dollar</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="GBP"><img class="flag" src="images/flag/united-kingdom.png" alt=""><strong>GBP</strong><span class="text-3">British pound</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="SGD"><img class="flag" src="images/flag/singapore.png" alt=""><strong>SGD</strong><span class="text-3">Singapore dollar</span></button></li>
+                                                        <li><button class="dropdown-item" type="button" data-currency="AUD"><img class="flag" src="images/flag/australia.png" alt=""><strong>AUD</strong><span class="text-3">Australian dollar</span></button></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="converter-meta">
+                                        <p class="rate-line">
+                                            <span class="num" data-rate-line>1 EUR = 1.0850 USD</span>
+                                            <span class="chip chip-good" data-rate-change>+0.07% today</span>
+                                        </p>
+
+                                        <dl class="kv">
+                                            <div><dt>Fee</dt><dd>No fee</dd></div>
+                                            <div><dt>Arrives</dt><dd>Instantly</dd></div>
+                                            <div><dt>Rate source</dt><dd data-rates-source>Demo rates</dd></div>
+                                        </dl>
+
+                                        <p class="converter-error" data-converter-error role="alert"></p>
+
+                                        <button class="btn btn-primary btn-lg" type="submit" data-converter-submit>
+                                            <i class="bi-arrow-left-right" aria-hidden="true"></i>
+                                            <span data-submit-label>Exchange €1,000.00</span>
+                                        </button>
+                                        <p class="visually-hidden" role="status" data-converter-status></p>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="exchange-globe">
+                                <div class="globe globe-lg" data-scene="globe" data-globe-mode="pair" role="img" aria-label="Globe showing the route between the two currencies you selected"></div>
+                                <p class="globe-caption" data-globe-caption aria-live="polite">Frankfurt to New York</p>
+                                <p class="card-hint">Drag the globe to turn it.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="page-body">
+                        <div class="wrap grid grid-2">
+                            <div class="stack">
+                                <section class="panel" aria-labelledby="market-title">
+                                    <div class="panel-head market-head">
+                                        <div>
+                                            <h2 id="market-title" data-market-name>EUR / USD</h2>
+                                            <p class="market-price">
+                                                <span class="num" data-market-price>1.0850</span>
+                                                <span class="chip chip-good" data-market-change>+0.00%</span>
+                                            </p>
+                                        </div>
+
+                                        <div class="nav seg-tabs" role="group" aria-label="Time range">
+                                            <button class="nav-link" type="button" data-market-range="1M" aria-pressed="false">1M</button>
+                                            <button class="nav-link active" type="button" data-market-range="3M" aria-pressed="true">3M</button>
+                                            <button class="nav-link" type="button" data-market-range="1Y" aria-pressed="false">1Y</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="chart chart-market" id="chart-market"></div>
+                                    <p class="text-3 small-text">The last price is today's rate. The price history is sample data.</p>
+                                </section>
+
+                                <section class="panel" aria-labelledby="alert-title">
+                                    <div class="panel-head">
+                                        <h2 id="alert-title">Rate alert</h2>
+                                    </div>
+
+                                    <form class="alert-form" data-demo-form data-success="Alert set" novalidate>
+                                        <div class="field">
+                                            <label for="alert-rate">Tell me when 1 <span data-pair-from>EUR</span> is worth more than this many <span data-pair-to>USD</span></label>
+                                            <input class="form-control" id="alert-rate" data-alert-rate type="number" inputmode="decimal" step="0.0001" min="0.0001" required placeholder="1.0850">
+                                            <p class="field-error">Enter the rate to watch for</p>
+                                        </div>
+                                        <button class="btn btn-soft" type="submit">Set alert</button>
+                                        <p class="form-status" role="status"></p>
+                                    </form>
+                                </section>
+                            </div>
+
+                            <div class="stack">
+                                <section class="panel panel-flush" aria-labelledby="rates-title">
+                                    <div class="panel-head">
+                                        <h2 id="rates-title">1 <span data-rates-base>EUR</span> buys</h2>
+                                        <span class="text-3 small-text">Select to convert</span>
+                                    </div>
+                                    <ul class="list" data-rates-list></ul>
+                                </section>
+
+                                <section class="panel panel-flush" aria-labelledby="recent-title">
+                                    <div class="panel-head">
+                                        <h2 id="recent-title">Recent exchanges</h2>
+                                    </div>
+
+                                    <ul class="list" data-recent-exchanges>
+                                        <li>
+                                            <div class="row-item">
+                                                <span class="avatar avatar-icon"><i class="bi-arrow-left-right" aria-hidden="true"></i></span>
+                                                <span class="row-main"><span class="row-title">EUR to GBP</span><span class="row-sub">24 November</span></span>
+                                                <span class="row-end"><span class="amount is-in">+£420.50</span><span class="row-sub">−€500.00</span></span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="row-item">
+                                                <span class="avatar avatar-icon"><i class="bi-arrow-left-right" aria-hidden="true"></i></span>
+                                                <span class="row-main"><span class="row-title">USD to EUR</span><span class="row-sub">11 November</span></span>
+                                                <span class="row-end"><span class="amount is-in">+€1,105.00</span><span class="row-sub">−$1,200.00</span></span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="row-item">
+                                                <span class="avatar avatar-icon"><i class="bi-arrow-left-right" aria-hidden="true"></i></span>
+                                                <span class="row-main"><span class="row-title">EUR to AUD</span><span class="row-sub">2 November</span></span>
+                                                <span class="row-end"><span class="amount is-in">+A$310.00</span><span class="row-sub">−€188.00</span></span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="site-footer">
+                        <p>© <span data-year>2026</span> Taltec. A university project by Ismayil Ahmedov, based on a <a rel="noopener" href="https://www.tooplate.com" target="_blank">Tooplate</a> template.</p>
+
+                        <!-- Social profiles: placeholder links until the real URLs are provided -->
+                        <ul class="social" aria-label="Social profiles">
+                            <li><a href="#" aria-label="GitHub"><i class="bi-github" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="LinkedIn"><i class="bi-linkedin" aria-hidden="true"></i></a></li>
+                            <li><a href="#" aria-label="Instagram"><i class="bi-instagram" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </footer>
+                </main>
+            </div>
+
+            <nav class="tabbar" aria-label="Main">
+                <a class="tab-link" href="index.html"><i class="bi-grid-1x2-fill" aria-hidden="true"></i>Overview</a>
+                <a class="tab-link" href="wallet.html"><i class="bi-wallet2" aria-hidden="true"></i>Wallet</a>
+                <a class="tab-link is-active" href="exchange.html" aria-current="page"><i class="bi-arrow-left-right" aria-hidden="true"></i>Exchange</a>
+                <a class="tab-link" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a>
+                <a class="tab-link" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a>
+            </nav>
+        </div>
+
+        <script src="scripts/jquery.min.js"></script>
+        <script src="scripts/bootstrap.bundle.min.js"></script>
+        <script src="scripts/apexcharts.min.js"></script>
+        <script src="scripts/rates.js?v=8"></script>
+        <script src="scripts/app.js?v=8"></script>
+        <script src="scripts/charts.js?v=8"></script>
+        <script src="scripts/exchange.js?v=8"></script>
+        <script src="scripts/scenes.js?v=8"></script>
+    </body>
+</html>

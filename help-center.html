@@ -11,7 +11,7 @@
 
         <title>Help center · Taltec</title>
 
-        <script src="scripts/theme.js?v=6"></script>
+        <script src="scripts/theme.js?v=8"></script>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 
         <link href="css/bootstrap.min.css" rel="stylesheet">
         <link href="css/bootstrap-icons.css" rel="stylesheet">
-        <link href="css/taltec.css?v=6" rel="stylesheet">
+        <link href="css/taltec.css?v=8" rel="stylesheet">
 
         <!-- Three.js comes from a CDN; scripts/scenes.js imports it on demand -->
         <script type="importmap">
@@ -45,6 +45,10 @@
                     <a class="side-link" href="wallet.html" title="Wallet">
                         <i class="bi-wallet2" aria-hidden="true"></i>
                         <span>Wallet</span>
+                    </a>
+                    <a class="side-link" href="exchange.html" title="Exchange">
+                        <i class="bi-arrow-left-right" aria-hidden="true"></i>
+                        <span>Exchange</span>
                     </a>
                     <a class="side-link" href="profile.html" title="Profile">
                         <i class="bi-person" aria-hidden="true"></i>
@@ -179,7 +183,7 @@
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">What fees does Taltec charge?</button>
                                     </h3>
                                     <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
-                                        <div class="accordion-body">Sending and receiving money in your own currency is free. Currency exchange carries a small margin that you see before you confirm. Fees are always shown on the confirmation screen.</div>
+                                        <div class="accordion-body">Sending and receiving money in your own currency is free, and so is exchanging between your currencies. The rate and the fee are always shown before you confirm.</div>
                                     </div>
                                 </div>
                                 <div class="accordion-item" data-faq-item>
@@ -192,10 +196,10 @@
                                 </div>
                                 <div class="accordion-item" data-faq-item>
                                     <h3 class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">How do I change my currency?</button>
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">How do I exchange money into another currency?</button>
                                     </h3>
                                     <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq">
-                                        <div class="accordion-body">Go to <a href="settings.html">Settings</a> and pick a new main currency. Your existing balances stay as they are, and new transactions are shown in the currency you choose.</div>
+                                        <div class="accordion-body">Open <a href="exchange.html">Exchange</a>, enter the amount and choose the two currencies. You see today's rate and the amount you will get before you confirm, and the money arrives at once.</div>
                                     </div>
                                 </div>
                                 <div class="accordion-item" data-faq-item>
@@ -290,15 +294,15 @@
             <nav class="tabbar" aria-label="Main">
                 <a class="tab-link" href="index.html"><i class="bi-grid-1x2-fill" aria-hidden="true"></i>Overview</a>
                 <a class="tab-link" href="wallet.html"><i class="bi-wallet2" aria-hidden="true"></i>Wallet</a>
+                <a class="tab-link" href="exchange.html"><i class="bi-arrow-left-right" aria-hidden="true"></i>Exchange</a>
                 <a class="tab-link" href="profile.html"><i class="bi-person" aria-hidden="true"></i>Profile</a>
                 <a class="tab-link" href="settings.html"><i class="bi-gear" aria-hidden="true"></i>Settings</a>
-                <a class="tab-link is-active" href="help-center.html" aria-current="page"><i class="bi-question-circle" aria-hidden="true"></i>Help</a>
             </nav>
         </div>
 
         <script src="scripts/jquery.min.js"></script>
         <script src="scripts/bootstrap.bundle.min.js"></script>
-        <script src="scripts/app.js?v=6"></script>
-        <script src="scripts/scenes.js?v=6"></script>
+        <script src="scripts/app.js?v=8"></script>
+        <script src="scripts/scenes.js?v=8"></script>
     </body>
 </html>

@@ -656,6 +656,8 @@
     AUD: { name: 'Sydney', lat: -33.87, lon: 151.21 },
     EUR: { name: 'Frankfurt', lat: 50.11, lon: 8.68 }
   };
+  // A globe with data-globe-mode="pair" (the exchange page) shows one route
+  // between the two currencies chosen in the converter instead of the hub routes.
 
   // Decode the TopoJSON land outline and rasterise it to a 720x360 mask
   function buildLandMask(topo) {
@@ -778,17 +780,26 @@
     hubMarker.position.copy(hubVector);
     globe.add(hubMarker);
 
-    Object.keys(CITIES).forEach(function (code, index) {
-      var city = CITIES[code];
-      var end = toVector(city.lat, city.lon, RADIUS);
-      var angle = hubVector.angleTo(end);
+    // Points along a raised arc between two places on the surface
+    function arc(start, end) {
+      var angle = start.angleTo(end);
       var points = [];
       for (var n = 0; n <= SEGMENTS; n++) {
         var k = n / SEGMENTS;
-        var p = hubVector.clone().lerp(end, k).normalize();
+        var p = start.clone().lerp(end, k).normalize();
         p.multiplyScalar(RADIUS * (1.005 + Math.sin(Math.PI * k) * angle * 0.16));
         points.push(p);
       }
+      return points;
+    }
+
+    var pairMode = host.getAttribute('data-globe-mode') === 'pair';
+    hubMarker.visible = !pairMode;
+
+    Object.keys(CITIES).forEach(function (code, index) {
+      var city = CITIES[code];
+      var end = toVector(city.lat, city.lon, RADIUS);
+      var points = arc(hubVector, end);
       var lineMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.55 });
       var geometry = new THREE.BufferGeometry().setFromPoints(points);
       globe.add(new THREE.Line(geometry, lineMat));
@@ -808,6 +819,23 @@
       });
     });
 
+    // The single route used in pair mode
+    var pair = {
+      points: null, drawn: 1, burst: 0,
+      geometry: new THREE.BufferGeometry().setFromPoints(arc(hubVector, hubVector.clone())),
+      lineMat: new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 1 }),
+      pulses: []
+    };
+    pair.line = new THREE.Line(pair.geometry, pair.lineMat);
+    pair.line.visible = false;
+    globe.add(pair.line);
+    for (var pn = 0; pn < 3; pn++) {
+      var dot = new THREE.Mesh(markerGeo, pulseMat);
+      dot.visible = false;
+      globe.add(dot);
+      pair.pulses.push(dot);
+    }
+
     stage.onResize = function (w, h) {
       var d = (RADIUS * 1.2) / Math.sin((stage.camera.fov * Math.PI / 180) / 2);
       stage.camera.position.set(0, 0, w < h ? d / (w / h) : d);
@@ -819,6 +847,7 @@
       markerMat.color.copy(accent);
       pulseMat.color.set(token('--ink') || '#ffffff');
       routes.forEach(function (route) { route.lineMat.color.copy(accent); });
+      pair.lineMat.color.copy(accent);
     };
 
     // Rotation that turns a point on the globe to face the camera
@@ -879,6 +908,32 @@
       }
       stage.invalidate();
     }
+
+    function setPair(detail) {
+      if (!pairMode || !detail || !CITIES[detail.from] || !CITIES[detail.to]) return;
+      var a = toVector(CITIES[detail.from].lat, CITIES[detail.from].lon, RADIUS);
+      var b = toVector(CITIES[detail.to].lat, CITIES[detail.to].lon, RADIUS);
+      pair.points = arc(a, b);
+      pair.geometry.setFromPoints(pair.points);
+      pair.line.visible = true;
+      pair.drawn = 0;
+      pair.from = detail.from;
+      pair.to = detail.to;
+
+      // Turn so the middle of the route faces the viewer
+      var mid = a.clone().add(b).normalize();
+      spinY.target = nearestAngle(spinY.value, -Math.atan2(mid.x, mid.z));
+      spinX.target = Math.asin(Math.max(-1, Math.min(1, mid.y))) * 0.55;
+      home.x = spinX.target;
+      setCaption(CITIES[detail.from].name + ' to ' + CITIES[detail.to].name);
+      stage.invalidate();
+    }
+
+    document.addEventListener('taltec:pair', function (e) { setPair(e.detail); });
+    document.addEventListener('taltec:exchange', function () {
+      pair.burst = 1.6; // seconds of fast pulses along the route
+      stage.invalidate();
+    });
 
     host.addEventListener('pointerdown', function (e) {
       dragging = true;
@@ -948,7 +1003,7 @@
 
     stage.update = function (dt, time) {
       if (!dragging) {
-        if (!active && !reduceMotion) spinY.target += 0.085 * dt;
+        if (!active && !pairMode && !reduceMotion) spinY.target += 0.085 * dt;
         spinY.step(dt);
         spinX.step(dt);
       }
@@ -958,8 +1013,9 @@
       var changing = false;
       routes.forEach(function (route) {
         var isActive = route.code === active;
-        var glow = active ? (isActive ? 1 : 0.12) : 0.55;
-        var size = isActive ? 2.1 : 1;
+        var onPair = pairMode && (route.code === pair.from || route.code === pair.to);
+        var glow = pairMode ? 0 : (active ? (isActive ? 1 : 0.12) : 0.55);
+        var size = (isActive || onPair) ? 2.1 : 1;
         route.glow += (glow - route.glow) * blend;
         route.size += (size - route.size) * blend;
         route.drawn = Math.min(1, route.drawn + dt * 1.9);
@@ -976,13 +1032,37 @@
         var lo = Math.floor(at);
         var hi = Math.min(SEGMENTS, lo + 1);
         route.pulse.position.copy(route.points[lo]).lerp(route.points[hi], at - lo);
-        route.pulse.visible = !active || isActive;
+        route.pulse.visible = !pairMode && (!active || isActive);
       });
+
+      if (pairMode && pair.points) {
+        pair.drawn = Math.min(1, pair.drawn + dt * 1.5);
+        if (pair.drawn < 1) changing = true;
+        var reach = 1 - Math.pow(1 - pair.drawn, 3);
+        pair.geometry.setDrawRange(0, Math.max(2, Math.round(reach * SEGMENTS) + 1));
+
+        if (pair.burst > 0) {
+          pair.burst = Math.max(0, pair.burst - dt);
+          changing = true;
+        }
+        var speed = pair.burst > 0 ? 1.5 : 0.32;
+        pair.pulses.forEach(function (dot, n) {
+          // One pulse normally; two more join while an exchange is confirmed
+          dot.visible = n === 0 ? true : pair.burst > 0;
+          var k = reduceMotion && pair.burst === 0 ? 1 : (time * speed + n / 3) % 1;
+          var at = Math.min(k, reach) * SEGMENTS;
+          var lo = Math.floor(at);
+          var hi = Math.min(SEGMENTS, lo + 1);
+          dot.position.copy(pair.points[lo]).lerp(pair.points[hi], at - lo);
+          dot.scale.setScalar(pair.burst > 0 ? 1.5 : 0.9);
+        });
+      }
 
       if (reduceMotion) return dragging || changing || !(spinY.resting() && spinX.resting());
       return true;
     };
 
+    if (window.TaltecPair) setPair(window.TaltecPair);
     stage.onTheme();
     stage.resize();
     host.classList.add('is-live');

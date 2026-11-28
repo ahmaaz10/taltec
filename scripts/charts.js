@@ -146,23 +146,20 @@
     }
   };
 
-  /* ---- Market: candlestick chart for the euro against one currency ------ */
+  /* ---- Market: candlestick chart for the selected currency pair ---------
+     The pair comes from the converter (scripts/exchange.js) through the
+     "taltec:pair" event; rates come from scripts/rates.js. */
 
-  var PAIRS = {
-    USD: { name: 'EUR / USD', last: 1.0931 },
-    GBP: { name: 'EUR / GBP', last: 1.1520 },
-    SGD: { name: 'EUR / SGD', last: 0.6901 },
-    AUD: { name: 'EUR / AUD', last: 0.6110 }
-  };
+  var Rates = window.TaltecRates;
   var RANGES = {
     '1M': { count: 22, stepDays: 1, swing: 0.0042 },
     '3M': { count: 64, stepDays: 1, swing: 0.0046 },
     '1Y': { count: 52, stepDays: 7, swing: 0.011 }
   };
-  var market = { pair: 'USD', range: '3M' };
+  var market = { base: 'EUR', quote: 'USD', range: '3M' };
   var candleCache = {};
 
-  // Small seeded generator: the demo prices are the same on every visit
+  // Small seeded generator: the demo history is the same on every visit
   function seeded(seed) {
     return function () {
       seed |= 0;
@@ -173,12 +170,20 @@
     };
   }
 
-  function candles(pair, range) {
-    var key = pair + range;
+  function lastRate() {
+    return Rates ? Rates.get(market.base, market.quote) : 1;
+  }
+
+  function candles() {
+    var key = market.base + market.quote + market.range;
     if (candleCache[key]) return candleCache[key];
 
-    var spec = RANGES[range];
-    var random = seeded(pair.charCodeAt(0) * 131 + pair.charCodeAt(1) * 17 + range.charCodeAt(0) * 7 + spec.count);
+    var spec = RANGES[market.range];
+    var seed = 0;
+    (market.base + market.quote + market.range).split('').forEach(function (ch, n) {
+      seed += ch.charCodeAt(0) * (n * 37 + 11);
+    });
+    var random = seeded(seed);
     var raw = [];
     var price = 1;
     var trend = (random() - 0.45) * spec.swing * 0.5;
@@ -192,10 +197,14 @@
       price = close;
     }
 
-    // Scale the walk so it ends on the rate shown in the list, then date it
-    // backwards from today, skipping weekends on the daily ranges
-    var scale = PAIRS[pair].last / price;
-    var day = new Date(Date.UTC(2026, 10, 27));
+    // Scale the walk so it ends on the current rate, then date it backwards
+    // from today, skipping weekends on the daily ranges
+    var scale = lastRate() / price;
+    var now = new Date();
+    var day = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    while (spec.stepDays === 1 && (day.getUTCDay() === 0 || day.getUTCDay() === 6)) {
+      day.setUTCDate(day.getUTCDate() - 1);
+    }
     var out = [];
     for (var i = raw.length - 1; i >= 0; i--) {
       out.unshift({
@@ -214,12 +223,16 @@
     return value.toFixed(4);
   }
 
+  function pairName() {
+    return market.base + ' / ' + market.quote;
+  }
+
   definitions['chart-market'] = function (p) {
-    var data = candles(market.pair, market.range);
+    var data = candles();
     var last = data[data.length - 1].y[3];
     return {
-      series: [{ name: PAIRS[market.pair].name, data: data }],
-      chart: { type: 'candlestick', height: 320, animations: { speed: 450 } },
+      series: [{ name: pairName(), data: data }],
+      chart: { type: 'candlestick', height: 340, animations: { speed: 450 } },
       plotOptions: {
         candlestick: {
           colors: { upward: p.good, downward: p.bad },
@@ -282,54 +295,57 @@
 
   // Header figures and pressed states for the market panel
   function syncMarket() {
-    var data = candles(market.pair, market.range);
+    var data = candles();
     var first = data[0].y[0];
     var last = data[data.length - 1].y[3];
     var change = (last - first) / first * 100;
     var up = change >= 0;
 
-    each('[data-market-name]', function (el) { el.textContent = PAIRS[market.pair].name; });
+    each('[data-market-name]', function (el) { el.textContent = pairName(); });
     each('[data-market-price]', function (el) { el.textContent = fixed4(last); });
     each('[data-market-change]', function (el) {
       el.textContent = (up ? '+' : '−') + Math.abs(change).toFixed(2) + '% in ' + market.range;
       el.className = 'chip ' + (up ? 'chip-good' : 'chip-bad');
-    });
-    each('[data-market-pair]', function (el) {
-      var on = el.getAttribute('data-market-pair') === market.pair;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     each('[data-market-range]', function (el) {
       var on = el.getAttribute('data-market-range') === market.range;
       el.classList.toggle('active', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    each('[data-geo]', function (el) {
-      el.classList.toggle('is-active', el.getAttribute('data-geo') === market.pair);
-    });
   }
 
-  function setMarket(pair, range) {
-    if (pair && !PAIRS[pair]) return;
-    market.pair = pair || market.pair;
-    market.range = range || market.range;
+  function refreshMarket() {
     syncMarket();
     live.forEach(function (item) {
       if (item.id === 'chart-market') item.chart.updateOptions(build(item.id), true, true);
     });
   }
 
+  function setPair(detail) {
+    if (!detail || !Rates || !Rates.info[detail.from] || !Rates.info[detail.to]) return;
+    if (market.base === detail.from && market.quote === detail.to) return;
+    market.base = detail.from;
+    market.quote = detail.to;
+    refreshMarket();
+  }
+
   function bindMarket() {
     if (!document.getElementById('chart-market')) return;
-    each('[data-market-pair]', function (el) {
-      el.addEventListener('click', function () { setMarket(el.getAttribute('data-market-pair')); });
-    });
     each('[data-market-range]', function (el) {
-      el.addEventListener('click', function () { setMarket(null, el.getAttribute('data-market-range')); });
+      el.addEventListener('click', function () {
+        market.range = el.getAttribute('data-market-range');
+        refreshMarket();
+      });
     });
-    each('[data-geo]', function (el) {
-      el.addEventListener('click', function () { setMarket(el.getAttribute('data-geo')); });
+    document.addEventListener('taltec:pair', function (e) { setPair(e.detail); });
+    document.addEventListener('taltec:rates', function () {
+      candleCache = {};
+      refreshMarket();
     });
+    if (window.TaltecPair) {
+      market.base = window.TaltecPair.from;
+      market.quote = window.TaltecPair.to;
+    }
     syncMarket();
   }
 

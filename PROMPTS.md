@@ -156,3 +156,11 @@ lets add the currency exchange page with outstanding design first lets plan the 
 ```
 
 **Change:** No code changes; proposed three design directions for the new exchange page, its sections and signature interactions.
+
+## 18.
+
+```
+okay lets do that the converter also gets the same design treatment.
+```
+
+**Change:** Added `exchange.html`: a currency converter (two-way amounts, currency menus, animated swap, balance check, in-place confirmation) beside a large globe that draws the route between the two chosen currencies, a candlestick chart for the chosen pair, a rates list, recent exchanges and a rate alert; rates load live from European Central Bank data with built-in fallback (`scripts/rates.js`, `scripts/exchange.js`). Added Exchange to the sidebar and tab bar on every page, and replaced the dashboard's globe and chart with a short rates list linking to the new page.
