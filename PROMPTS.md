@@ -248,3 +248,11 @@ Change to Ahmadov
 ```
 
 **Change:** Changed the surname from "Ahmedov" to "Ahmadov" everywhere it appears on the seven pages (account menu, card, profile, settings, footer and page details).
+
+## 23.
+
+```
+github or vercel
+```
+
+**Change:** No code changes; compared GitHub Pages and Vercel for hosting the site and recommended GitHub Pages.
